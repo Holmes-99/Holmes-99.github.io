@@ -228,7 +228,7 @@ const world = (() => {
     G = Math.round(G / P) * P;
     B = Math.round(ph * 0.44 / P) * P;
     const J = narrow ? 2.6 : 2.9;
-    g = ph * 30; v0 = Math.sqrt(2 * g * J * ph); speed = ph * 3.3;
+    g = ph * 30; v0 = Math.sqrt(2 * g * J * ph); speed = ph * 2.7;
     const h1 = narrow ? 1.25 : 1.5, h2 = narrow ? 2.15 : 2.45;
     const p1x = narrow ? W * 0.30 : W * 0.56, p2x = narrow ? W * 0.62 : W * 0.76;
     plats = [
@@ -287,7 +287,7 @@ const world = (() => {
       if (i % 9 === 0) twinkles.push({x, y, p: rnd() * 6});
     }
     // the sun going down behind the hills, with retro stripes
-    const sx = narrow ? W * 0.78 : W * 0.82, sy = G - H * (narrow ? 0.3 : 0.27), sr = ph * (narrow ? 0.9 : 1.15);
+    const sx = narrow ? W * 0.86 : W * 0.93, sy = G - H * (narrow ? 0.34 : 0.33), sr = ph * (narrow ? 0.6 : 0.8);
     for (let y = -sr; y <= sr; y += P) {
       const half = Math.sqrt(Math.max(0, sr * sr - y * y));
       const k = (y + sr) / (2 * sr);
@@ -730,9 +730,9 @@ const map = (() => {
     for (let k = from + dir; dir > 0 ? k <= cur : k >= cur; k += dir) stops.push(LEVELS[k].pos);
     if (!stops.length) stops.push(LEVELS[cur].pos);
     cancelAnimationFrame(walking);
-    let last = performance.now(), an = 0;
+    let last = 0, an = 0;
     const tick = now => {
-      const dt = Math.min(0.05, (now - last) / 1000); last = now; an += dt;
+      const dt = last ? clamp((now - last) / 1000, 0, 0.05) : 0; last = now; an += dt;
       const [tx, ty] = stops[0];
       const dx = tx - gx, dy = ty - gy, d = Math.hypot(dx, dy);
       const sp = 55 * dt;
@@ -843,9 +843,7 @@ const map = (() => {
 
   new ResizeObserver(drawMap).observe(box);
   drawMap();
-  // open the first level without marking the map as visited until someone scrolls here
-  const first = () => { go(0, true); };
-  first();
+  go(0, true);
   return {refresh};
 })();
 
@@ -902,6 +900,20 @@ new IntersectionObserver(es => { if (es[0].isIntersecting) unlock('side'); }, {t
       if (!timer && !REDUCED) timer = setInterval(tick, 1000);
     } else { clearInterval(timer); timer = 0; }
   }, {threshold: 0.4}).observe($('#continue'));
+}
+
+// the girl on the continue screen gets excited when you go for the email button
+{
+  const cg = $('#contGirl');
+  if (cg) {
+    cell(cg, 'sit', 120);
+    const cta = $('#continue .actions .pbtn');
+    cta.addEventListener('pointerenter', () => cell(cg, 'cheer', 120));
+    cta.addEventListener('focus', () => cell(cg, 'cheer', 120));
+    cta.addEventListener('pointerleave', () => cell(cg, 'sit', 120));
+    cta.addEventListener('blur', () => cell(cg, 'sit', 120));
+    cta.addEventListener('click', () => { hearts(innerWidth / 2, cta.getBoundingClientRect().top); sfx.coin(); });
+  }
 }
 
 /* ---------- the code ---------- */
