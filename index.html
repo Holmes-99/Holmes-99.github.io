@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<link rel="preload" href="assets/girl.webp" as="image">
+<link rel="preload" href="assets/hero.png" as="image">
 </head>
 <body>
 
@@ -55,21 +55,21 @@
     <canvas id="world" aria-hidden="true"></canvas>
     <div class="title-copy">
       <p class="p1">Player 1 · Holmes-99</p>
-      <h1 class="logo"><span>Shatha</span><span>Abualrob</span></h1>
+      <h1 class="logo"><span class="sr">Shatha Abualrob</span><canvas id="name" aria-hidden="true"></canvas></h1>
       <p class="role">I design games, then I build them</p>
       <p class="title-sub">Computer engineering student at Birzeit University, from Ramallah. I've made games on Roblox, Unity and the web, and the part I care about most now is the design: the loop, the rewards, and the reason you'd open a game again tomorrow.</p>
       <div class="actions">
         <a class="pbtn" href="#levels"><svg><use href="#i-play"/></svg>Press start</a>
         <a class="pbtn alt" href="#save">The 30 second version</a>
       </div>
-      <p class="controls"><span class="c-keys">Walk with <kbd>←</kbd><kbd>→</kbd> and jump with <kbd>Space</kbd>. Try the ? block.</span><span class="c-touch">Use the buttons to walk and jump. Try the ? block.</span></p>
+      <p class="controls"><span class="c-keys">Run your cursor through my name. Walk with <kbd>←</kbd><kbd>→</kbd>, jump with <kbd>Space</kbd>, and try the ? block.</span><span class="c-touch">Drag your finger across my name. The buttons walk and jump, and the ? block talks.</span></p>
     </div>
     <div class="bubble" id="bubble"></div>
     <div class="pad" aria-hidden="true">
       <button data-k="left">◀</button><button data-k="right">▶</button><button class="jump" data-k="jump">A</button>
     </div>
     <a class="scroll-cue" href="#save">Scroll to keep playing ▼</a>
-    <p class="sr">The title screen is a small pixel art scene of the hills around Ramallah at sunset. A girl with long brown hair, my character, stands on the grass. You can move her with the arrow keys, jump with Space, and collect the coins.</p>
+    <p class="sr">The title screen is a small pixel art scene of the hills around Ramallah at sunset. My character, a girl with long brown hair and a black dress with red tatreez, stands on the grass. You can move her with the arrow keys, jump with Space, and collect the coins.</p>
   </section>
 
   <section class="save" id="save" data-zone="Save slot" aria-label="Quick summary">

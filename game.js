@@ -5,15 +5,14 @@ const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
-// sprite sheet: 5 columns of 150x144 cells, feet on the bottom edge
+// sprite sheet: one row of 16x24 pixel frames, facing right (drawn by tools/hero_sprite.py)
 const SHEET = new Image();
-SHEET.src = 'assets/girl.webp';
-const F = {idle: 0, walk1: 1, walk2: 2, walk3: 3, walk4: 4, idle2: 5, blink: 6, look: 7, cheer: 8, perk: 9,
-  sit: 10, sleep: 11, shy: 12, gasp: 13, huff: 14, what: 15, back: 16, side: 17, cat: 18, sideB: 19};
+SHEET.src = 'assets/hero.png';
+const F = {idle: 0, blink: 1, walk1: 2, walk2: 3, walk3: 4, walk4: 5, jump: 6, fall: 7, cheer: 8, sit: 9, sleep: 10};
+const NF = 12;
 const cell = (el, name, w) => {
-  const i = F[name];
-  const h = w * 144 / 150;
-  el.style.backgroundPosition = `${-(i % 5) * w}px ${-Math.floor(i / 5) * h}px`;
+  el.style.backgroundSize = `${w * NF}px ${w * 1.5}px`;
+  el.style.backgroundPosition = `${-F[name] * w}px 0`;
 };
 
 /* ---------- save file ---------- */
@@ -192,6 +191,76 @@ function flyCoin(fromRect) {
     {transform: `translate(${(fromRect.left + to.left) / 2}px, ${Math.min(fromRect.top, to.top) - 60}px) scale(1.4)`, offset: 0.5},
     {transform: `translate(${to.left + 6}px, ${to.top + 8}px) scale(.6)`}
   ], {duration: 700, easing: 'steps(14)'}).onfinish = () => f.remove();
+}
+
+/* ---------- my name, in pixels you can push around ---------- */
+{
+  const cv = $('#name');
+  const ctx = cv.getContext('2d');
+  let W = 0, H = 0, GAP = 6, dots = [], running = true, raf = 0;
+  const mouse = {x: -1e4, y: -1e4};
+  function build() {
+    W = cv.parentElement.clientWidth;
+    const fs = Math.min(128, W / 4.4);
+    GAP = Math.max(4, Math.round(fs / 19));
+    H = Math.round(fs * 1.95);
+    const dpr = Math.min(2, devicePixelRatio || 1);
+    cv.width = W * dpr; cv.height = H * dpr; cv.style.height = H + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const off = document.createElement('canvas');
+    off.width = W; off.height = H;
+    const o = off.getContext('2d');
+    o.fillStyle = '#fff';
+    o.font = `600 ${fs}px "Pixelify Sans", ui-monospace, monospace`;
+    o.fillText('Shatha', 4, fs * 0.84);
+    o.fillText('Abualrob', 4, fs * 1.8);
+    const data = o.getImageData(0, 0, W, H).data;
+    const old = dots;
+    dots = [];
+    for (let y = 0; y < H; y += GAP) for (let x = 0; x < W; x += GAP) {
+      if (data[((y + (GAP >> 1)) * W + x + (GAP >> 1)) * 4 + 3] > 120) {
+        const p = old[dots.length];
+        dots.push(p && !REDUCED ? {...p, hx: x, hy: y}
+          : REDUCED ? {x, y, vx: 0, vy: 0, hx: x, hy: y}
+          : {x: x + (Math.random() - 0.5) * 300, y: y + (Math.random() - 0.5) * 200, vx: 0, vy: 0, hx: x, hy: y});
+      }
+    }
+  }
+  function frame() {
+    const R = GAP * 16;
+    ctx.clearRect(0, 0, W, H);
+    for (const p of dots) {
+      const dx = p.x - mouse.x, dy = p.y - mouse.y, d = Math.hypot(dx, dy);
+      if (d < R && d > 0) { const f = (1 - d / R) * GAP; p.vx += dx / d * f; p.vy += dy / d * f; }
+      p.vx += (p.hx - p.x) * 0.06; p.vy += (p.hy - p.y) * 0.06;
+      p.vx *= 0.84; p.vy *= 0.84;
+      p.x += p.vx; p.y += p.vy;
+    }
+    const s = GAP - 1;
+    const snap = v => Math.round(v / 2) * 2;
+    // the pixel drop shadow first, then the dots on top
+    ctx.fillStyle = '#140e0c';
+    for (const p of dots) ctx.fillRect(snap(p.x) + GAP * 0.8, snap(p.y) + GAP * 0.8, s, s);
+    for (const p of dots) {
+      const off = Math.abs(p.x - p.hx) + Math.abs(p.y - p.hy);
+      ctx.fillStyle = off < GAP ? '#fff3dc' : off < GAP * 5 ? '#ffc94d' : '#ff6f59';
+      ctx.fillRect(snap(p.x), snap(p.y), s, s);
+    }
+    if (running && !REDUCED) raf = requestAnimationFrame(frame);
+  }
+  const setMouse = (x, y) => { const r = cv.getBoundingClientRect(); mouse.x = x - r.left; mouse.y = y - r.top; };
+  addEventListener('pointermove', e => setMouse(e.clientX, e.clientY), {passive: true});
+  addEventListener('touchmove', e => { const t = e.touches[0]; setMouse(t.clientX, t.clientY); }, {passive: true});
+  addEventListener('touchend', () => { mouse.x = mouse.y = -1e4; });
+  cv.addEventListener('pointerleave', () => { mouse.x = mouse.y = -1e4; });
+  let rt = 0;
+  addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { build(); if (REDUCED) frame(); }, 150); });
+  new IntersectionObserver(([e]) => {
+    running = e.isIntersecting;
+    if (running && !REDUCED) { cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); }
+  }).observe(cv);
+  build(); frame();
+  if (document.fonts) document.fonts.ready.then(() => { build(); if (REDUCED) frame(); });
 }
 
 /* ---------- the title screen: a tiny platformer ---------- */
@@ -377,8 +446,8 @@ const world = (() => {
   function frameName(now) {
     if (me.mood && now < me.moodT) return me.mood;
     me.mood = null;
-    if (!me.onGround) return me.vy < 0 ? 'cheer' : 'perk';
-    if (Math.abs(me.vx) > 10) return Math.floor(me.anim * 7) % 2 ? 'sideB' : 'side';
+    if (!me.onGround) return me.vy < 0 ? 'jump' : 'fall';
+    if (Math.abs(me.vx) > 10) return 'walk' + (Math.floor(me.anim * 9) % 4 + 1);
     const idle = now - lastInput;
     if (idle > 26000) return 'sleep';
     if (idle > 15000) return 'sit';
@@ -402,13 +471,12 @@ const world = (() => {
     if (SHEET.complete && SHEET.naturalWidth) {
       const name = frameName(now);
       const i = F[name];
-      const dh = ph * 1.05, dw = dh * 150 / 144;
+      const dh = 24 * P, dw = 16 * P;
       const sqx = 1 + me.squash * 0.12, sqy = 1 - me.squash * 0.12;
       ctx.save();
       ctx.translate(Math.round(me.x), Math.round(me.y));
-      const sideways = name === 'side' || name === 'sideB';
-      ctx.scale((sideways && me.face < 0 ? -1 : 1) * sqx, sqy);
-      ctx.drawImage(SHEET, (i % 5) * 150, Math.floor(i / 5) * 144, 150, 144, -dw / 2, -dh, dw, dh);
+      ctx.scale((me.face < 0 ? -1 : 1) * sqx, sqy);
+      ctx.drawImage(SHEET, i * 16, 0, 16, 24, -dw / 2, -dh + P, dw, dh);
       ctx.restore();
       if (name === 'sleep' && !REDUCED) { ctx.fillStyle = '#fff3dc'; const z = Math.floor(t * 2) % 3; for (let k = 0; k <= z; k++) ctx.fillRect(me.x + ph * 0.3 + k * P * 3, me.y - ph * 0.7 - k * P * 3, P * 2, P); }
     }
@@ -550,7 +618,7 @@ const world = (() => {
     lastInput = performance.now();
     if (Math.abs(x - me.x) < ph * 0.4 && y < me.y && y > me.y - ph) {
       hearts(e.clientX, e.clientY - 10);
-      mood(['cheer', 'shy', 'cat', 'gasp'][Math.floor(Math.random() * 4)], 1200);
+      mood(['cheer', 'jump', 'blink'][Math.floor(Math.random() * 3)], 1200);
       if (Math.random() < 0.5) say(['Hi!', 'Hehe', 'That tickles', 'Hello there'][Math.floor(Math.random() * 4)], 1400);
       return;
     }
@@ -716,7 +784,7 @@ const map = (() => {
 
   function placeGirl(name) {
     girl.style.left = gx + '%'; girl.style.top = gy + '%';
-    cell(girl, name, 56);
+    cell(girl, name, 32);
   }
 
   function go(i, instant) {
@@ -741,7 +809,7 @@ const map = (() => {
       const sp = 55 * dt;
       if (d <= sp) { gx = tx; gy = ty; stops.shift(); } else { gx += dx / d * sp; gy += dy / d * sp; }
       girl.classList.toggle('flip', dx < -0.01);
-      placeGirl(Math.floor(an * 8) % 2 ? 'sideB' : 'side');
+      placeGirl('walk' + (Math.floor(an * 10) % 4 + 1));
       if (stops.length) walking = requestAnimationFrame(tick);
       else { girl.classList.remove('flip'); placeGirl('cheer'); setTimeout(() => placeGirl('idle'), 700); }
     };
@@ -853,24 +921,24 @@ const map = (() => {
 /* ---------- character sheet: poke her ---------- */
 {
   const g = $('#bigGirl');
-  const moods = ['cheer', 'shy', 'gasp', 'cat', 'what', 'huff', 'perk', 'look', 'sleep'];
-  const lines = ['Hi!', 'Stop it', 'Oh!', 'Meet my cat', 'Hm?', 'Hmph', 'What was that', 'Hello?', 'Zzz'];
+  const moods = ['cheer', 'jump', 'walk1', 'fall', 'sit', 'sleep', 'blink'];
+  const lines = ['Hi!', 'Wheee', 'Off I go', 'Whoa', 'Taking a break', 'Zzz', 'Okay, okay'];
   let k = 0, back = 0;
-  cell(g, 'idle', 200);
+  cell(g, 'idle', 128);
   g.addEventListener('click', e => {
     const m = moods[k % moods.length];
-    cell(g, m, 200);
+    cell(g, m, 128);
     g.setAttribute('aria-label', `She says: ${lines[k % lines.length]}. Poke her again.`);
     k++;
     g.classList.remove('hop'); void g.offsetWidth; g.classList.add('hop');
-    hearts(e.clientX || g.getBoundingClientRect().left + 100, (e.clientY || g.getBoundingClientRect().top) - 10);
+    hearts(e.clientX || g.getBoundingClientRect().left + 64, (e.clientY || g.getBoundingClientRect().top) - 10);
     sfx.click();
     clearTimeout(back);
-    back = setTimeout(() => cell(g, 'idle', 200), 1800);
+    back = setTimeout(() => cell(g, 'idle', 128), 1800);
   });
-  if (!REDUCED) setInterval(() => { if (!back || g.style.backgroundPosition === '0px 0px') { cell(g, 'blink', 200); setTimeout(() => cell(g, 'idle', 200), 160); } }, 3400);
+  if (!REDUCED) setInterval(() => { if (!back || g.style.backgroundPosition === '0px 0px') { cell(g, 'blink', 128); setTimeout(() => cell(g, 'idle', 128), 160); } }, 3400);
   const face = $('.slot .face div');
-  if (face) cell(face, 'cheer', 64);
+  if (face) cell(face, 'cheer', 40);
 }
 
 /* ---------- hidden coins ---------- */
@@ -909,12 +977,12 @@ new IntersectionObserver(es => { if (es[0].isIntersecting) unlock('side'); }, {t
 {
   const cg = $('#contGirl');
   if (cg) {
-    cell(cg, 'sit', 120);
+    cell(cg, 'sit', 80);
     const cta = $('#continue .actions .pbtn');
-    cta.addEventListener('pointerenter', () => cell(cg, 'cheer', 120));
-    cta.addEventListener('focus', () => cell(cg, 'cheer', 120));
-    cta.addEventListener('pointerleave', () => cell(cg, 'sit', 120));
-    cta.addEventListener('blur', () => cell(cg, 'sit', 120));
+    cta.addEventListener('pointerenter', () => cell(cg, 'cheer', 80));
+    cta.addEventListener('focus', () => cell(cg, 'cheer', 80));
+    cta.addEventListener('pointerleave', () => cell(cg, 'sit', 80));
+    cta.addEventListener('blur', () => cell(cg, 'sit', 80));
     cta.addEventListener('click', () => { hearts(innerWidth / 2, cta.getBoundingClientRect().top); sfx.coin(); });
   }
 }
