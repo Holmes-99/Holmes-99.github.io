@@ -3,1052 +3,275 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shatha Abualrob · Aspiring game developer</title>
-<meta name="description" content="Shatha Abualrob, computer engineering student at Birzeit University and aspiring game developer.">
+<title>Shatha Abualrob · Game designer and developer</title>
+<meta name="claude:search" content="A personal portfolio website built like a small pixel art game. Visitors can walk a character around a sunset title screen, collect coins, unlock achievements and pick projects from a level select map. It works like a retro platformer and a world map menu combined with a developer portfolio.">
+<meta name="description" content="Shatha Abualrob designs and builds games. Computer engineering student at Birzeit University in Ramallah, with games on Roblox, Unity and the web.">
+<meta property="og:title" content="Shatha Abualrob · Game designer and developer">
+<meta property="og:description" content="A portfolio you can play. Walk around, collect coins and pick a level.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#231a17">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-:root{
-  --bg0:#0f0f10;--bg:#141415;--card:#19191b;--raised:#232325;
-  --line:rgba(237,237,237,.08);--line2:rgba(237,237,237,.14);
-  --t1:#ededed;--t2:#a1a1a6;--t3:#85858b;
-  --accent:#fa5c5c;
-  --ease:cubic-bezier(.22,1,.36,1);
-  --sans:'Space Grotesk',system-ui,sans-serif;
-  --mono:'JetBrains Mono',ui-monospace,monospace;
-  --page:1200px;--gutter:32px;
-}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--t1);font-family:var(--sans);font-size:15px;line-height:22px;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-img{display:block;max-width:100%}
-.icon{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.mono{font-family:var(--mono);font-size:12px;line-height:16px;color:var(--t3)}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
-
-/* nav */
-.nav{position:sticky;top:0;z-index:20;background:rgba(20,20,21,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.nav-in{max-width:var(--page);margin:0 auto;padding:0 var(--gutter);height:64px;display:flex;align-items:center;gap:32px}
-.wordmark{font-size:16px;font-weight:500}
-.nav-links{display:flex;gap:4px;margin-left:auto;list-style:none}
-.nav-links a{display:block;padding:6px 12px;border-radius:8px;color:var(--t2);font-size:14px;transition:color .15s var(--ease),background-color .15s var(--ease)}
-.nav-links a:hover{color:var(--t1);background:var(--raised)}
-
-/* buttons */
-.btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:10px;font:500 15px/1 var(--sans);border:1px solid transparent;transition:background-color .15s var(--ease),border-color .15s var(--ease),transform .12s var(--ease);cursor:pointer}
-.btn:active{transform:scale(.98)}
-.btn-primary{background:var(--t1);color:#141415}
-.btn-primary:hover{background:#fff}
-.btn-ghost{background:var(--raised);border-color:var(--line);color:var(--t1);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
-.btn-ghost:hover{border-color:var(--line2)}
-.btn-sm{height:36px;padding:0 16px;font-size:14px;border-radius:8px}
-
-/* hero */
-.hero{max-width:var(--page);margin:0 auto;padding:48px var(--gutter) 64px;min-height:calc(100svh - 64px);display:grid;grid-template-columns:7fr 5fr;gap:56px;align-items:center}
-.name-wrap{position:relative;margin-left:-6px}
-#name{display:block;width:100%;touch-action:pan-y}
-.role{margin-top:8px;font-size:20px;line-height:28px;color:var(--t1)}
-.hero-sub{margin-top:12px;font-size:17px;line-height:27px;color:var(--t2);max-width:32rem}
-.hero-actions{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
-.h-touch{display:none}@media (hover:none){.h-mouse{display:none}.h-touch{display:inline}}
-.hint{margin-top:24px;display:flex;align-items:center;gap:8px}
-.player{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px;max-width:440px;justify-self:end;width:100%}
-.scene-wrap{position:relative}
-#scene{display:block;width:100%;aspect-ratio:140/116;border-radius:8px;image-rendering:pixelated;background:#0c1024}
-.spawn-ground{position:absolute;left:4%;right:4%;top:82.76%;height:1px}
-.buddy{position:fixed;left:0;top:0;width:100px;height:96px;background:url(assets/girl.webp) 0 0/500px 384px no-repeat;z-index:15;cursor:pointer;transform-origin:50% 100%;will-change:transform;touch-action:manipulation}
-.heart{position:fixed;left:0;top:0;width:15px;height:12px;z-index:16;pointer-events:none}
-.player-foot{display:flex;justify-content:space-between;align-items:center;padding:12px 4px 4px}
-.player-foot{gap:12px;white-space:nowrap}
-.player-foot b{font-weight:500;color:var(--t2)}
-@media (max-width:420px){.player-foot span{display:none}}
-.rise{opacity:0;transform:translateY(8px);animation:rise .5s var(--ease) forwards}
-.d1{animation-delay:.05s}.d2{animation-delay:.1s}.d3{animation-delay:.15s}
-@keyframes rise{to{opacity:1;transform:none}}
-
-/* sections */
-section{max-width:var(--page);margin:0 auto;padding:96px var(--gutter)}
-.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:24px;margin-bottom:40px}
-.sec-head h2{font-size:32px;line-height:1.15;font-weight:500;letter-spacing:-.01em}
-.sec-head p{color:var(--t2);max-width:28rem}
-.rule{border-top:1px solid var(--line)}
-
-/* about */
-.about{display:grid;grid-template-columns:7fr 5fr;gap:64px;align-items:start}
-.about-text p{font-size:18px;line-height:30px;color:var(--t2)}
-.about-text p+p{margin-top:16px}
-.about-text strong{color:var(--t1);font-weight:500}
-.facts{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px 20px}
-.fact{display:grid;grid-template-columns:16px 88px 1fr;gap:12px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
-.fact:last-child{border-bottom:0}
-.fact .icon{margin-top:3px;color:var(--t3)}
-.fact .k{color:var(--t3)}
-
-/* experience */
-.xp{list-style:none;border-top:1px solid var(--line)}
-.xp li{display:grid;grid-template-columns:140px 1fr 1.2fr;gap:24px;padding:20px 0;border-bottom:1px solid var(--line);align-items:baseline}
-.xp h3{font-size:17px;line-height:24px;font-weight:500}
-.xp .org{color:var(--t2);font-size:14px;margin-top:2px}
-.xp p{color:var(--t2);font-size:15px}
-.xp .when{display:flex;align-items:center;gap:8px}
-.xp .now::before{content:"";width:6px;height:6px;border-radius:1px;background:var(--accent)}
-
-/* stack */
-.stack{border-top:1px solid var(--line)}
-.stack-row{display:grid;grid-template-columns:220px 1fr;gap:24px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline}
-.stack-row dt{display:flex;align-items:center;gap:10px;color:var(--t2);font-size:14px}
-.stack-row dt .icon{color:var(--t3);transform:translateY(2px)}
-.stack-row dd{font-size:15px;line-height:26px}
-.stack-row dd i{font-style:normal;color:var(--t3);padding:0 8px}
-
-/* projects */
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .15s var(--ease)}
-.card:hover{border-color:var(--line2)}
-.shot{aspect-ratio:16/10;background:var(--bg0);border-bottom:1px solid var(--line);overflow:hidden}
-.shot img{width:100%;height:100%;object-fit:cover;transition:transform .4s var(--ease)}
-.card:hover .shot img{transform:scale(1.02)}
-.shot.top img{object-position:center 35%}
-.shot.left img{object-position:left top}
-.card-body{padding:20px 24px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
-.card h3{font-size:20px;line-height:28px;font-weight:500}
-.card p{color:var(--t2)}
-.links{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:auto;padding-top:12px}
-.links a{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--t2);transition:color .15s var(--ease)}
-.links a:hover{color:var(--t1)}
-.links .icon{width:14px;height:14px;color:var(--t3)}
-
-/* signature: cartridge label */
-.cart{display:flex;flex-wrap:wrap;align-items:center;font-family:var(--mono);font-size:12px;line-height:16px;color:var(--t3)}
-.cart span+span::before{content:"·";padding:0 8px}
-.cart .live{color:var(--t2);display:inline-flex;align-items:center}
-.cart .live::after{content:"";width:6px;height:6px;border-radius:1px;background:var(--accent);margin-left:8px}
-
-/* blueprint */
-.bp-sec{height:340vh;position:relative;margin:40px 0 20px}
-.bp-stick{position:sticky;top:64px;height:calc(100vh - 64px);display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:center}
-.bp-copy h3{font-size:28px;line-height:1.2;font-weight:500;margin:12px 0}
-.bp-copy>p{color:var(--t2);font-size:16px;line-height:26px;max-width:30rem}
-.steps{list-style:none;margin:32px 0 16px;border-left:1px solid var(--line)}
-.steps li{padding:8px 0 8px 20px;margin-left:-1px;border-left:1px solid transparent;color:var(--t3);transition:color .2s var(--ease),border-color .2s var(--ease)}
-.steps li b{display:block;font-weight:500;font-size:15px}
-.steps li span{font-size:14px}
-.steps li.on{color:var(--t1);border-left-color:var(--accent)}
-.steps li.on span{color:var(--t2)}
-.bp-frame{position:relative;height:min(76vh,720px);aspect-ratio:9/16;justify-self:center;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#0d1826}
-.bp-frame::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(159,184,216,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(159,184,216,.07) 1px,transparent 1px);background-size:20px 20px}
-.bp-frame svg{position:absolute;inset:0;width:100%;height:100%}
-.bp-line{fill:none;stroke:#a9c1e0;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.bp-thin{fill:none;stroke:#6f88a8;stroke-width:.75}
-.bp-route{fill:none;stroke:#fa8a7a;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
-.bp-goal{fill:rgba(250,138,122,.12);stroke:none;opacity:0;transition:opacity .3s var(--ease)}
-.bp-goal.on{opacity:1}
-.bp-label{font-family:var(--mono);font-size:11px;fill:#a9c1e0;opacity:0;transition:opacity .3s var(--ease)}
-.bp-label.on{opacity:1}
-.bp-render{position:absolute;inset:0;clip-path:inset(0 0 100% 0)}
-.bp-render img{width:100%;height:100%;object-fit:cover}
-.bp-scan{position:absolute;left:0;right:0;height:1px;background:var(--accent);top:0;opacity:0}
-/* Card blueprints: each project draws itself, then the screenshot wipes in */
-.shot{position:relative}
-.bpm{position:absolute;inset:0;background:#0d1826}
-.bpm::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(159,184,216,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(159,184,216,.07) 1px,transparent 1px);background-size:16px 16px}
-.bpm svg{position:absolute;inset:0;width:100%;height:100%}
-.bpm .bp-line{stroke-width:1.2}
-.bpm .bp-thin{stroke-dasharray:3 3}
-.bpm .bp-route{stroke-width:1.8}
-.bpm .bp-label{font-size:9px}
-.bpm .bp-title{fill:#6f88a8}
-.bpm .bp-dot{fill:#a9c1e0;opacity:0;transition:opacity .3s var(--ease)}
-.bpm .bp-fade{opacity:0;transition:opacity .4s var(--ease)}
-.bpm .on{opacity:1}
-.bpm .stitch{stroke:#fa8a7a;stroke-width:1.8;stroke-linecap:round;opacity:0;transition:opacity .15s linear}
-.bpm .stitch.lost{stroke-dasharray:1.5 1.5;stroke-width:1}
-.bpm .stitch.on{opacity:1}
-.bpc img{position:relative;clip-path:inset(0 0 100% 0);transition:clip-path .9s var(--ease)}
-.bpc.shown img{clip-path:inset(0)}
-.card:hover .bpc img{transform:none}
-@media (hover:hover){.card:hover .bpc.shown img,.card:focus-within .bpc.shown img{clip-path:inset(100% 0 0 0)}}
-.bpc.peek.shown img{clip-path:inset(100% 0 0 0)}
-.bpc .bp-scan{opacity:0}
-.bpc.scanning .bp-scan{animation:bpscan .9s var(--ease)}
-@keyframes bpscan{from{top:0;opacity:1}95%{opacity:1}to{top:100%;opacity:0}}
-.bp-flip{display:none;position:absolute;left:12px;bottom:12px;padding:4px 8px;border-radius:6px;border:1px solid var(--line2);background:rgba(15,15,16,.85);font-family:var(--mono);font-size:11px;line-height:16px;color:var(--t2);cursor:pointer}
-@media (hover:none){.bp-flip{display:inline-flex}}
-.bp-tag{position:absolute;left:12px;bottom:12px;padding:4px 8px;border-radius:6px;background:rgba(15,15,16,.8);font-family:var(--mono);font-size:11px;color:var(--t2)}
-
-/* more */
-.more{margin-top:48px;display:grid;grid-template-columns:repeat(4,1fr);gap:32px;border-top:1px solid var(--line);padding-top:32px}
-.more h4{font-size:14px;font-weight:500;color:var(--t2);margin-bottom:12px}
-.more ul{list-style:none;display:flex;flex-direction:column;gap:12px}
-.more a{display:block;font-size:15px;transition:color .15s var(--ease)}
-.more a:hover{color:var(--accent)}
-.more small{display:block;font-size:13px;line-height:20px;color:var(--t3);margin-top:2px}
-
-/* contact */
-.contact{display:grid;grid-template-columns:7fr 5fr;gap:64px;align-items:end;border-top:1px solid var(--line);padding-top:64px}
-.contact h2{font-size:48px;line-height:1.08;font-weight:500;letter-spacing:-.02em}
-.contact p{color:var(--t2);font-size:18px;line-height:28px;margin-top:20px;max-width:32rem}
-.elsewhere{list-style:none;border-top:1px solid var(--line)}
-.elsewhere a{display:flex;align-items:center;gap:10px;height:52px;border-bottom:1px solid var(--line);color:var(--t2);transition:color .15s var(--ease)}
-.elsewhere a:hover{color:var(--t1)}
-.elsewhere .icon{color:var(--t3)}
-.elsewhere .go{margin-left:auto}
-footer{max-width:var(--page);margin:0 auto;padding:32px var(--gutter) 48px;display:flex;justify-content:space-between;gap:16px}
-
-@media (max-width:960px){
-  .hero{grid-template-columns:1fr;gap:40px;min-height:auto;padding-top:40px}
-  .player{justify-self:start;max-width:360px}
-  .about,.contact{grid-template-columns:1fr;gap:40px}
-  .xp li{grid-template-columns:120px 1fr;}
-  .xp li p{grid-column:2}
-  .more{grid-template-columns:1fr 1fr}
-  .bp-stick{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:16px;align-content:start;padding-top:16px}
-  .bp-copy>p,.bp-copy h3,.bp-copy .links{display:none}
-  .steps{margin:8px 0 0}
-  .steps li{padding:4px 0 4px 16px}
-  .bp-frame{height:min(60vh,560px)}
-}
-@media (max-width:640px){
-  :root{--gutter:20px}
-  .nav-links{display:none}
-  .nav-in .btn{margin-left:auto}
-  .grid{grid-template-columns:1fr}
-  .hero-sub,.about-text p{font-size:16px;line-height:26px}
-  section{padding:64px var(--gutter)}
-  .sec-head{flex-direction:column;gap:8px}
-  .stack-row{grid-template-columns:1fr;gap:4px}
-  .xp li{grid-template-columns:1fr;gap:4px}
-  .xp li p{grid-column:1}
-  .more{grid-template-columns:1fr}
-  .contact h2{font-size:36px}
-  .buddy{width:80px;height:77px}
-  footer{flex-direction:column}
-}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .rise{animation:none;opacity:1;transform:none}
-  .bp-sec{height:auto}
-  .bp-stick{position:relative;top:0;height:auto;padding:24px 0}
-}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="preload" href="assets/girl.webp" as="image">
 </head>
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
-  <symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol>
-  <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
-  <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
-  <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></symbol>
-  <symbol id="i-game" viewBox="0 0 24 24"><line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></symbol>
-  <symbol id="i-cpu" viewBox="0 0 24 24"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></symbol>
-  <symbol id="i-code" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></symbol>
-  <symbol id="i-server" viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="2" rx="2"/><rect width="20" height="8" x="2" y="14" rx="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></symbol>
-  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/></symbol>
-  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
-  <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></symbol>
-  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></symbol>
-  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol>
-  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
-  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
-  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
-  <symbol id="i-pointer" viewBox="0 0 24 24"><path d="M4.037 4.688a.495.495 0 0 1 .651-.651l16 6.5a.5.5 0 0 1-.063.947l-6.124 1.58a2 2 0 0 0-1.438 1.435l-1.579 6.126a.5.5 0 0 1-.947.063z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 5 4" shape-rendering="crispEdges"><path fill="#ff6f59" d="M0 0h2v1H0zM3 0h2v1H3zM0 1h5v1H0zM1 2h3v1H1zM2 3h1v1H2z"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="#140e0c" d="M2 0h4v1H2zM1 1h1v1H1zM6 1h1v1H6zM0 2h1v4H0zM7 2h1v4H7zM1 6h1v1H1zM6 6h1v1H6zM2 7h4v1H2z"/><path fill="#ffc94d" d="M2 1h4v1H2zM1 2h6v4H1zM2 6h4v1H2z"/><path fill="#fff1b8" d="M2 2h1v3H2z"/><path fill="#e09a1f" d="M5 3h1v3H5zM3 6h2v1H3z"/></symbol>
+  <symbol id="i-cup" viewBox="0 0 10 10" shape-rendering="crispEdges"><path fill="#140e0c" d="M1 0h8v1H1zM0 1h1v3H0zM9 1h1v3H9zM1 4h1v1H1zM8 4h1v1H8zM2 5h1v1H2zM7 5h1v1H7zM3 6h4v1H3zM4 7h2v1H4zM2 8h6v2H2z"/><path fill="#ffc94d" d="M2 1h6v3H2zM3 4h4v1H3zM4 5h2v1H4z"/><path fill="#fff1b8" d="M3 1h1v2H3z"/></symbol>
+  <symbol id="i-snd" viewBox="0 0 10 10" shape-rendering="crispEdges"><path fill="currentColor" d="M0 3h2v4H0zM2 2h1v6H2zM3 1h1v8H3zM4 0h1v10H4zM7 2h1v1H7zM8 3h1v4H8zM7 7h1v1H7z"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 10 10" shape-rendering="crispEdges"><path fill="currentColor" d="M0 3h2v4H0zM2 2h1v6H2zM3 1h1v8H3zM4 0h1v10H4zM6 3h1v1H6zM9 3h1v1H9zM7 4h2v2H7zM6 6h1v1H6zM9 6h1v1H9z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 10 10" shape-rendering="crispEdges"><path fill="currentColor" d="M0 1h10v2H0zM0 4h10v2H0zM0 7h10v2H0z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="currentColor" d="M1 0h2v8H1zM3 1h1v6H3zM4 2h1v4H4zM5 3h1v2H5z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="currentColor" d="M6 1h2v2H6zM5 3h2v1H5zM4 4h2v1H4zM0 3h2v2H0zM1 5h4v1H1zM2 6h2v1H2z"/></symbol>
+  <symbol id="i-bang" viewBox="0 0 4 8" shape-rendering="crispEdges"><path fill="currentColor" d="M1 0h2v5H1zM1 6h2v2H1z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 8 9" shape-rendering="crispEdges"><path fill="#6b5246" d="M2 0h4v1H2zM1 1h1v3H1zM6 1h1v3H6zM0 4h8v5H0z"/><path fill="#e2cba4" d="M3 6h2v2H3z"/></symbol>
 </svg>
 
-<header class="nav">
-  <div class="nav-in">
-    <a href="#top" class="wordmark">Shatha Abualrob</a>
-    <ul class="nav-links">
-      <li><a href="#about">About</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    <a href="https://holmes-99.itch.io" class="btn btn-ghost btn-sm" target="_blank" rel="noopener"><svg class="icon"><use href="#i-play"/></svg>Play my games</a>
+<header class="hud">
+  <div class="hud-in">
+    <a class="hud-name" href="#top"><svg><use href="#i-heart"/></svg><span>Shatha</span></a>
+    <nav class="hud-nav" aria-label="Sections">
+      <a href="#levels">Levels</a>
+      <a href="#character">Character</a>
+      <a href="#quests">Quest log</a>
+      <a href="#side">Side quests</a>
+      <a href="#continue">Contact</a>
+    </nav>
+    <div class="xp" aria-hidden="true"><span class="lv" id="lv">Lv 1</span><span class="bar"><i id="xpbar"></i></span><span class="zone" id="zone">Title screen</span></div>
+    <button class="hud-btn" id="coinBtn" aria-label="Coins collected, open achievements"><svg><use href="#i-coin"/></svg><b id="coinCount">0</b></button>
+    <button class="hud-btn" id="trophyBtn" aria-label="Achievements"><svg><use href="#i-cup"/></svg><b id="achCount">0/9</b></button>
+    <button class="hud-btn" id="soundBtn" aria-pressed="false" aria-label="Sound is off, turn it on"><svg><use href="#i-mute"/></svg></button>
+    <button class="hud-btn" id="menuBtn" aria-label="Open the menu"><svg><use href="#i-menu"/></svg></button>
   </div>
 </header>
 
-<main id="top">
+<main>
 
-  <div class="hero">
-    <div>
-      <h1 class="sr">Shatha Abualrob</h1>
-      <div class="name-wrap"><canvas id="name" aria-hidden="true"></canvas></div>
-      <p class="role rise d1">Aspiring game developer</p>
-      <p class="hero-sub rise d2">Computer engineering student at Birzeit University. I build games, and I like the systems underneath them just as much</p>
-      <div class="hero-actions rise d3">
-        <a href="#projects" class="btn btn-primary">See projects</a>
-        <a href="#contact" class="btn btn-ghost">Get in touch</a>
+  <section class="title" id="top" data-zone="Title screen">
+    <canvas id="world" aria-hidden="true"></canvas>
+    <div class="title-copy">
+      <p class="p1">Player 1 · Holmes-99</p>
+      <h1 class="logo"><span>Shatha</span><span>Abualrob</span></h1>
+      <p class="role">I design games, then I build them</p>
+      <p class="title-sub">Computer engineering student at Birzeit University, from Ramallah. I've made games on Roblox, Unity and the web, and the part I care about most now is the design: the loop, the rewards, and the reason you'd open a game again tomorrow.</p>
+      <div class="actions">
+        <a class="pbtn" href="#levels"><svg><use href="#i-play"/></svg>Press start</a>
+        <a class="pbtn alt" href="#save">The 30 second version</a>
       </div>
-      <p class="hint mono rise d3"><svg class="icon" style="width:14px;height:14px"><use href="#i-pointer"/></svg><span class="h-mouse">Run your cursor through my name</span><span class="h-touch">Drag your finger across my name</span></p>
+      <p class="controls"><span class="c-keys">Walk with <kbd>←</kbd><kbd>→</kbd> and jump with <kbd>Space</kbd>. Try the ? block.</span><span class="c-touch">Use the buttons to walk and jump. Try the ? block.</span></p>
     </div>
-    <figure class="player rise d2">
-      <div class="scene-wrap"><canvas id="scene" width="140" height="116" aria-hidden="true"></canvas><div class="spawn-ground" data-plat></div></div>
-      <figcaption class="player-foot mono"><b>Player 1 · Holmes-99</b><span>Click her to say hi</span></figcaption>
-    </figure>
-  </div>
+    <div class="bubble" id="bubble"></div>
+    <div class="pad" aria-hidden="true">
+      <button data-k="left">◀</button><button data-k="right">▶</button><button class="jump" data-k="jump">A</button>
+    </div>
+    <a class="scroll-cue" href="#save">Scroll to keep playing ▼</a>
+    <p class="sr">The title screen is a small pixel art scene of the hills around Ramallah at sunset. A girl with long brown hair, my character, stands on the grass. You can move her with the arrow keys, jump with Space, and collect the coins.</p>
+  </section>
 
-  <section id="about" class="rule">
-    <div class="sec-head"><h2>About</h2></div>
-    <div class="about">
-      <div class="about-text">
-        <p>I'm a 4th-year <strong>Computer Engineering</strong> student at <strong>Birzeit University</strong> in Palestine, and an aspiring game developer.</p>
-        <p>I make games in Unity, Roblox and Three.js, and I enjoy the low-level side just as much: processors, networking, robots and cryptography. I like building things people actually play and use, and I care a lot about how a game feels in your hands.</p>
-      </div>
-      <div class="facts" data-plat>
-        <div class="fact"><svg class="icon"><use href="#i-cap"/></svg><span class="k">Studying</span><span>Computer Engineering, Birzeit University, 2023 to 2027</span></div>
-        <div class="fact"><svg class="icon"><use href="#i-pin"/></svg><span class="k">Based in</span><span>Ramallah, Palestine</span></div>
-        <div class="fact"><svg class="icon"><use href="#i-target"/></svg><span class="k">Aiming for</span><span>Gameplay programming</span></div>
-        <div class="fact"><svg class="icon"><use href="#i-box"/></svg><span class="k">Learning</span><span>Blender, and 2D and 3D animation for games</span></div>
-        <div class="fact"><svg class="icon"><use href="#i-chat"/></svg><span class="k">Speaks</span><span>Arabic, English, a little French</span></div>
+  <section class="save" id="save" data-zone="Save slot" aria-label="Quick summary">
+    <div class="wrap">
+      <div class="slot">
+        <div class="face"><div aria-hidden="true"></div></div>
+        <div><small>Who</small><b>Shatha Abualrob, computer engineering student at Birzeit University, Ramallah</b></div>
+        <div><small>Playing now</small><b>Backend intern at ASAL Technologies</b></div>
+        <div><small>Next quest</small><b>A game design or LiveOps internship, summer 2027</b></div>
+        <div><small>Best level</small><b><a href="https://www.roblox.com/games/109448329924596" target="_blank" rel="noopener">Grow a Brainrot</a>, live on Roblox</b></div>
+        <div class="go"><a class="pbtn sm" href="#continue">Say hi</a></div>
       </div>
     </div>
   </section>
 
-  <section id="experience">
-    <div class="sec-head"><h2>Experience</h2></div>
-    <ul class="xp">
-      <li>
-        <span class="when mono now">Now</span>
-        <div><h3>Backend intern</h3><div class="org">ASAL Technologies · Rawabi</div></div>
-        <p>Backend development internship</p>
-      </li>
-      <li>
-        <span class="when mono now">Now</span>
-        <div><h3>Machine learning intern</h3><div class="org">FlyRank</div></div>
-        <p>Search ranking and discoverability, working with anonymized real search data</p>
-      </li>
-      <li>
-        <span class="when mono">2026</span>
-        <div><h3>Machine learning intern</h3><div class="org">Codveda Technologies</div></div>
-        <p>Six projects across the full workflow, from data preprocessing and KNN to random forests, K-means clustering and a Keras neural network</p>
-      </li>
-      <li>
-        <span class="when mono">2026</span>
-        <div><h3>2D Unity game development</h3><div class="org">IEEE Student Branch · An-Najah National University</div></div>
-        <p>Training course in 2D game development with Unity</p>
-      </li>
-      <li>
-        <span class="when mono">2025</span>
-        <div><h3>Chip design research</h3><div class="org">Birzeit University</div></div>
-        <p>A low-power pulse-triggered flip-flop in 32nm CMOS with 25.6% lower clock power than a standard transmission-gate design</p>
-      </li>
-    </ul>
-  </section>
-
-  <section id="stack">
-    <div class="sec-head"><h2>Stack</h2><p>Grouped by where I use it</p></div>
-    <dl class="stack">
-      <div class="stack-row"><dt><svg class="icon"><use href="#i-game"/></svg>Game development</dt><dd>Unity 6<i>·</i><wbr>URP 2D<i>·</i><wbr>Cinemachine<i>·</i><wbr>Tilemap<i>·</i><wbr>Animator<i>·</i><wbr>Physics2D<i>·</i><wbr>New Input System<i>·</i><wbr>Particle Systems<i>·</i><wbr>WebGL builds<i>·</i><wbr>Roblox Studio<i>·</i><wbr>Rojo<i>·</i><wbr>Three.js<i>·</i><wbr>Blender</dd></div>
-      <div class="stack-row"><dt><svg class="icon"><use href="#i-code"/></svg>Languages</dt><dd>C#<i>·</i><wbr>Luau<i>·</i><wbr>C<i>·</i><wbr>C++<i>·</i><wbr>Java<i>·</i><wbr>Python<i>·</i><wbr>JavaScript<i>·</i><wbr>TypeScript<i>·</i><wbr>SQL<i>·</i><wbr>Verilog<i>·</i><wbr>Assembly</dd></div>
-      <div class="stack-row"><dt><svg class="icon"><use href="#i-layers"/></svg>Software engineering</dt><dd>OOP and design patterns<i>·</i><wbr>Data structures and algorithms<i>·</i><wbr>TCP and UDP networking<i>·</i><wbr>Multithreading<i>·</i><wbr>REST APIs<i>·</i><wbr>Relational databases</dd></div>
-      <div class="stack-row"><dt><svg class="icon"><use href="#i-server"/></svg>Backend and apps</dt><dd>Spring Boot<i>·</i><wbr>MySQL<i>·</i><wbr>SQLite<i>·</i><wbr>React<i>·</i><wbr>Vite<i>·</i><wbr>Electron<i>·</i><wbr>JavaFX<i>·</i><wbr>Android</dd></div>
-      <div class="stack-row"><dt><svg class="icon"><use href="#i-chart"/></svg>ML and data</dt><dd>scikit-learn<i>·</i><wbr>TensorFlow and Keras<i>·</i><wbr>pandas<i>·</i><wbr>NumPy<i>·</i><wbr>Matplotlib<i>·</i><wbr>Jupyter</dd></div>
-      <div class="stack-row"><dt><svg class="icon"><use href="#i-cpu"/></svg>Hardware and chips</dt><dd>ESP32<i>·</i><wbr>Arduino<i>·</i><wbr>Logisim<i>·</i><wbr>Quartus<i>·</i><wbr>Electric VLSI<i>·</i><wbr>MATLAB</dd></div>
-      <div class="stack-row"><dt><svg class="icon"><use href="#i-wrench"/></svg>Tools</dt><dd>Git<i>·</i><wbr>GitHub<i>·</i><wbr>Linux<i>·</i><wbr>VS Code<i>·</i><wbr>Visual Studio<i>·</i><wbr>Android Studio<i>·</i><wbr>Eclipse</dd></div>
-    </dl>
-  </section>
-
-  <section id="projects">
-    <div class="sec-head"><h2>Projects</h2><p>Most of them you can play or open right now</p></div>
-
-    <div class="grid">
-      <article class="card" data-plat>
-        <div class="shot top" data-bp="brainrot"><img src="assets/world.jpg" alt="Grow a Brainrot world seen from above: potion plots, shops and the Colosseum" loading="lazy"></div>
-        <div class="card-body">
-          <div class="cart"><span>Luau</span><span>Roblox Studio</span><span class="live">Live on Roblox</span></div>
-          <h3>Grow a Brainrot</h3>
-          <p>A creature-collecting Roblox game. Brew potions, grow creatures from mixed-up body parts, battle in the Colosseum, bet and trade</p>
-          <div class="links">
-            <a href="https://www.roblox.com/games/109448329924596" target="_blank" rel="noopener"><svg class="icon"><use href="#i-play"/></svg>Play on Roblox</a>
-            <a href="https://github.com/Holmes-99/GrowABrainrot" target="_blank" rel="noopener"><svg class="icon"><use href="#i-github"/></svg>Source</a>
+  <section class="sec" id="levels" data-zone="Level select">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="tagline">World 1</p><h2>Pick a level</h2></div>
+        <p>Six games I built. Click a level on the map to see how it plays, then go and play the real thing.</p>
+      </div>
+      <div class="levels">
+        <div>
+          <div class="map" id="map">
+            <canvas id="mapCanvas" aria-hidden="true"></canvas>
+            <div class="map-girl" id="mapGirl" aria-hidden="true"></div>
           </div>
+          <div class="map-help"><span>Arrow keys work here too</span><span id="seenCount">0 of 6 visited</span></div>
         </div>
-      </article>
-      <article class="card" data-plat>
-        <div class="shot" data-bp="astronaut"><img src="assets/junior-astronaut.jpg" alt="Junior Astronaut title screen" loading="lazy"></div>
-        <div class="card-body">
-          <div class="cart"><span>Three.js</span><span>NASA Space Apps 2026</span><span class="live">In browser</span></div>
-          <h3>Junior Astronaut</h3>
-          <p>A 3D game that trains kids aged 7 to 12 to think like astronauts, using real NASA data. Built with team SHEclipse</p>
-          <div class="links">
-            <a href="https://junior-astronaut-sheclipse.netlify.app/junior-astronaut/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-play"/></svg>Play</a>
-            <a href="https://github.com/Holmes-99/lunar-night-shift" target="_blank" rel="noopener"><svg class="icon"><use href="#i-github"/></svg>Source</a>
-          </div>
-        </div>
-      </article>
-      <article class="card" data-plat>
-        <div class="shot" data-bp="kaff"><img src="assets/kaff-signer.jpg" alt="Kaff's 3D signer in a pink shirt waving hello" loading="lazy"></div>
-        <div class="card-body">
-          <div class="cart"><span>TypeScript</span><span>3D signer</span><span class="live">In browser</span></div>
-          <h3>Kaff – ASL learning app</h3>
-          <p>Learn American Sign Language one sign at a time, with a 3D signer you can turn, slow down and sign along to songs with</p>
-          <div class="links">
-            <a href="https://kaff-asl.netlify.app" target="_blank" rel="noopener"><svg class="icon"><use href="#i-play"/></svg>Try it</a>
-            <a href="https://github.com/Holmes-99/kaff" target="_blank" rel="noopener"><svg class="icon"><use href="#i-github"/></svg>Source</a>
-          </div>
-        </div>
-      </article>
-      <article class="card" data-plat>
-        <div class="shot left" data-bp="dicom"><img src="assets/dicom.png" alt="DICOM Viewer showing a knee MRI with series thumbnails on the left" loading="lazy"></div>
-        <div class="card-body">
-          <div class="cart"><span>Electron</span><span>Windows, Mac, browser</span><span class="live">Released</span></div>
-          <h3>DICOM Viewer</h3>
-          <p>A free, offline viewer for CT, MR, X-ray, ultrasound and PET scans that opens patient CDs. I built it for my father and brother, and now they and their colleagues use it</p>
-          <div class="links">
-            <a href="https://holmes-99.github.io/dicom-viewer/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-arrow"/></svg>Open in browser</a>
-            <a href="https://github.com/Holmes-99/dicom-viewer" target="_blank" rel="noopener"><svg class="icon"><use href="#i-github"/></svg>Source</a>
-          </div>
-        </div>
-      </article>
-      <article class="card" data-plat>
-        <div class="shot" data-bp="frog"><img src="assets/frog-hop.gif" alt="Frog Hop: Fly Hunt gameplay in a swamp level" loading="lazy"></div>
-        <div class="card-body">
-          <div class="cart"><span>Unity 6</span><span>C#</span><span class="live">On itch.io</span></div>
-          <h3>Frog Hop: Fly Hunt</h3>
-          <p>A 2D swamp platformer I made solo. Hop, dodge the water and hunt flies, with camera shake, particle bursts and a full music and sound pass</p>
-          <div class="links">
-            <a href="https://holmes-99.itch.io/frog-hop-fly-hunt" target="_blank" rel="noopener"><svg class="icon"><use href="#i-play"/></svg>Play on itch.io</a>
-            <a href="https://github.com/Holmes-99/FrogHopFlyHunt" target="_blank" rel="noopener"><svg class="icon"><use href="#i-github"/></svg>Source</a>
-          </div>
-        </div>
-      </article>
-      <article class="card" data-plat>
-        <div class="shot left" data-bp="vault"><img src="assets/securevault.png" alt="SecureVault desktop app sharing an encrypted file" loading="lazy"></div>
-        <div class="card-body">
-          <div class="cart"><span>Python</span><span>Applied cryptography</span></div>
-          <h3>SecureVault</h3>
-          <p>End-to-end encrypted file sharing over an untrusted server. AES-256-GCM, X25519, Ed25519 and HKDF written from scratch, with a live woman-in-the-middle demo</p>
-          <div class="links">
-            <a href="https://github.com/Holmes-99/SecureVault" target="_blank" rel="noopener"><svg class="icon"><use href="#i-github"/></svg>Source</a>
-          </div>
-        </div>
-      </article>
+        <article class="lvl" id="lvl" aria-live="polite"></article>
+      </div>
     </div>
+  </section>
 
-    <!-- Micromouse: blueprint reveal -->
-    <div class="bp-sec" id="bp">
-      <div class="bp-stick">
-        <div class="bp-copy">
-          <div class="cart"><span>ESP32</span><span>Floodfill</span><span>Team project</span></div>
-          <h3>Toots, a micromouse robot</h3>
-          <p>An ESP32 robot that maps an 8×8 maze on its own, then races the shortest path to the center</p>
-          <ol class="steps">
-            <li><b>Explore</b><span>Time-of-flight sensors map the walls cell by cell</span></li>
-            <li><b>Plan</b><span>Floodfill finds the shortest route to the goal</span></li>
-            <li><b>Race</b><span>PID motor control keeps it straight at speed</span></li>
-          </ol>
-          <div class="links"><a href="https://github.com/Holmes-99/maze-solver-micromouse" target="_blank" rel="noopener"><svg class="icon"><use href="#i-github"/></svg>Source and build notes</a></div>
+  <section class="sec band" id="character" data-zone="Character">
+    <div class="wrap">
+      <div class="sec-head"><div><p class="tagline">Character sheet</p><h2>Who's playing</h2></div></div>
+      <div class="char">
+        <div class="card portrait relbox">
+          <div class="stage"><button class="big-girl" id="bigGirl" aria-label="Poke her and see what she does"></button></div>
+          <dl class="stats">
+            <div><dt>Class</dt><dd>Game designer who codes</dd></div>
+            <div><dt>Home</dt><dd>Ramallah, Palestine</dd></div>
+            <div><dt>Guild</dt><dd>Computer Engineering, Birzeit University, since 2023</dd></div>
+            <div><dt>Speaks</dt><dd>Arabic, English, a little French</dd></div>
+          </dl>
+          <p class="poke-hint">Poke her. She has a lot of moods.</p>
+          <button class="hcoin" style="right:14px;top:14px" data-hc="1" aria-label="A hidden coin"><svg><use href="#i-coin"/></svg></button>
         </div>
-        <div class="bp-frame" data-plat role="img" aria-label="Blueprint of an 8 by 8 maze and the micromouse robot, with the shortest route to the center, turning into a video of the robot racing the maze">
-          <svg viewBox="0 0 360 640" aria-hidden="true">
-            <rect class="bp-goal" x="140" y="160" width="80" height="80"/>
-            <path class="bp-thin" d="M20 80h320M20 120h320M20 160h320M20 200h320M20 240h320M20 280h320M20 320h320M60 40v320M100 40v320M140 40v320M180 40v320M220 40v320M260 40v320M300 40v320" stroke-dasharray="1 7" style="stroke-opacity:.6"/>
-            <g class="draw" id="maze"></g>
-            <path class="bp-route route"/>
-            <g class="draw">
-              <circle class="bp-line" cx="180" cy="500" r="72"/>
-              <circle class="bp-thin" cx="180" cy="500" r="64"/>
-              <rect class="bp-line" x="96" y="470" width="16" height="60" rx="3"/>
-              <rect class="bp-line" x="248" y="470" width="16" height="60" rx="3"/>
-              <rect class="bp-line" x="148" y="476" width="64" height="40" rx="2"/>
-              <rect class="bp-line" x="160" y="486" width="24" height="20" rx="1"/>
-              <rect class="bp-line" x="170" y="432" width="20" height="10" rx="1"/>
-              <rect class="bp-line" x="122" y="446" width="20" height="10" rx="1" transform="rotate(-45 132 451)"/>
-              <rect class="bp-line" x="218" y="446" width="20" height="10" rx="1" transform="rotate(45 228 451)"/>
-              <path class="bp-thin" d="M212 486l60-40h40M180 432l-40-24h-60M112 520l-40 52h-20M264 520l24 52h24"/>
-            </g>
-            <text class="bp-label" x="244" y="442">ESP32</text>
-            <text class="bp-label" x="24" y="404">ToF sensors</text>
-            <text class="bp-label" x="20" y="586">Drive wheel</text>
-            <text class="bp-label" x="258" y="586">PID</text>
-            <text class="bp-label" x="20" y="28">Maze · 8×8</text>
-            <text class="bp-label" x="262" y="28">Goal: center</text>
-            <text class="bp-label" x="24" y="376">Start</text>
-          </svg>
-          <div class="bp-render"><img src="assets/speedrun.gif" alt="" loading="lazy"></div>
-          <div class="bp-scan"></div>
-          <span class="bp-tag">Speed run · real footage</span>
+        <div>
+          <div class="about">
+            <p>Hi, I'm Shatha. I study computer engineering at Birzeit University and I've lived in Ramallah my whole life.</p>
+            <p>I started out wanting to be a gameplay programmer, and I still love writing the code. But the questions I keep getting stuck on are design questions. Why does one loop feel good and another feel like a chore? When should a reward land? What makes someone come back the next day? That's the job I want now.</p>
+            <p>Engineering gave me something useful to bring along. I've built <strong>processors, a micromouse robot and an encrypted file sharing app</strong>, and I'm a backend intern right now. So when I have an idea, I can prototype it myself instead of waiting for someone else to.</p>
+          </div>
+          <div class="tree">
+            <div class="branch"><h3>Engines</h3><ul><li>Roblox Studio</li><li>Unity 6</li><li>Three.js</li><li class="wip">Unreal Engine<small>Learning now</small></li></ul></div>
+            <div class="branch"><h3>Code</h3><ul><li>Luau</li><li>C#</li><li>TypeScript</li><li>Python, Java, C++</li></ul></div>
+            <div class="branch"><h3>Making things</h3><ul><li>Pixel art</li><li>Game feel and juice</li><li>Spring Boot and SQL</li><li class="wip">Blender<small>Learning now</small></li></ul></div>
+          </div>
         </div>
       </div>
     </div>
+  </section>
 
-    <div class="more">
-      <div>
-        <h4>Systems and hardware</h4>
-        <ul>
-          <li><a href="https://github.com/Holmes-99/pipelined-risc-processor-verilog" target="_blank" rel="noopener">Pipelined RISC processor<small>5-stage, 32-bit, predicated, Verilog</small></a></li>
-          <li><a href="https://github.com/Holmes-99/32bit-risc-processor-logisim" target="_blank" rel="noopener">32-bit RISC processor<small>Single-cycle, custom ISA, Logisim</small></a></li>
-          <li><a href="https://github.com/Holmes-99/alu-design-verilog" target="_blank" rel="noopener">4-bit ALU<small>Verilog, simulated in Quartus</small></a></li>
-        </ul>
+  <section class="sec" id="quests" data-zone="Quest log">
+    <div class="wrap relbox">
+      <div class="sec-head"><div><p class="tagline">Quest log</p><h2>Where I've been</h2></div><p>Active quests blink. The coral one is the quest I'm looking for.</p></div>
+      <ol class="quests">
+        <li class="quest next">
+          <span class="mark" aria-hidden="true"><svg width="10" height="20"><use href="#i-bang"/></svg></span>
+          <div><h3>Game design or LiveOps intern</h3><div class="org">Your studio, maybe</div><p>I'm looking for a summer 2027 internship where I can work on how a game plays and how it keeps players around. <a href="#continue">Get in touch</a></p></div>
+          <span class="when">Summer 2027</span>
+        </li>
+        <li class="quest active">
+          <span class="mark" aria-hidden="true"><svg width="10" height="20"><use href="#i-bang"/></svg></span>
+          <div><h3>Backend intern</h3><div class="org">ASAL Technologies · Rawabi</div><p>Backend development, hybrid</p></div>
+          <span class="when">Now</span>
+        </li>
+        <li class="quest active">
+          <span class="mark" aria-hidden="true"><svg width="10" height="20"><use href="#i-bang"/></svg></span>
+          <div><h3>Machine learning intern</h3><div class="org">FlyRank</div><p>Search ranking and discoverability, working with anonymized real search data</p></div>
+          <span class="when">Now</span>
+        </li>
+        <li class="quest">
+          <span class="mark" aria-hidden="true"><svg width="18" height="18"><use href="#i-check"/></svg></span>
+          <div><h3>2D game development with Unity</h3><div class="org">IEEE Student Branch · An-Najah National University</div><p>A 40 hour training course in 2D game development</p></div>
+          <span class="when">2026</span>
+        </li>
+        <li class="quest">
+          <span class="mark" aria-hidden="true"><svg width="18" height="18"><use href="#i-check"/></svg></span>
+          <div><h3>Machine learning training program</h3><div class="org">Codveda Technologies</div><p>Six projects across the full workflow, from data preprocessing and KNN to random forests, K-means and a Keras neural network</p></div>
+          <span class="when">2026</span>
+        </li>
+        <li class="quest">
+          <span class="mark" aria-hidden="true"><svg width="18" height="18"><use href="#i-check"/></svg></span>
+          <div><h3>Chip design research</h3><div class="org">Birzeit University</div><p>A low power pulse triggered flip-flop in 32nm CMOS, with 25.6% lower clock power than a standard transmission gate design</p></div>
+          <span class="when">2025</span>
+        </li>
+      </ol>
+      <button class="hcoin" style="right:calc(var(--gut) + 4px);bottom:-48px" data-hc="2" aria-label="A hidden coin"><svg><use href="#i-coin"/></svg></button>
+    </div>
+  </section>
+
+  <section class="sec band" id="side" data-zone="Side quests">
+    <div class="wrap relbox">
+      <div class="sec-head"><div><p class="tagline">Side quests</p><h2>Not games, still fun</h2></div><p>The engineering work. It's where I learned to build things that have to actually work.</p></div>
+      <div class="sq">
+        <article class="card">
+          <div class="shot"><img src="assets/dicom.png" alt="DICOM Viewer showing a knee MRI with series thumbnails on the left" loading="lazy"></div>
+          <div class="lvl-body">
+            <h3>DICOM Viewer</h3>
+            <p>A free, offline viewer for CT, MR, X-ray, ultrasound and PET scans that opens patient CDs. I built it for my father and brother, and now they and their colleagues use it.</p>
+            <div class="lvl-actions"><a class="pbtn sm" href="https://holmes-99.github.io/dicom-viewer/" target="_blank" rel="noopener">Open it</a><a class="pbtn sm alt" href="https://github.com/Holmes-99/dicom-viewer" target="_blank" rel="noopener">Source</a></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="shot tall"><img src="assets/speedrun.gif" alt="Real footage of the micromouse robot racing through the maze" loading="lazy"></div>
+          <div class="lvl-body">
+            <h3>Toots, a micromouse</h3>
+            <p>A team built ESP32 robot that maps an 8×8 maze with time of flight sensors, finds the shortest path with floodfill, then races it.</p>
+            <div class="lvl-actions"><a class="pbtn sm alt" href="https://github.com/Holmes-99/maze-solver-micromouse" target="_blank" rel="noopener">Source and build notes</a></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="shot"><img src="assets/securevault.png" alt="SecureVault desktop app sharing an encrypted file" loading="lazy"></div>
+          <div class="lvl-body">
+            <h3>SecureVault</h3>
+            <p>End to end encrypted file sharing over a server you don't trust. AES-256-GCM, X25519, Ed25519 and HKDF from scratch, with a live woman in the middle demo.</p>
+            <div class="lvl-actions"><a class="pbtn sm alt" href="https://github.com/Holmes-99/SecureVault" target="_blank" rel="noopener">Source</a></div>
+          </div>
+        </article>
       </div>
-      <div>
-        <h4>Networking</h4>
-        <ul>
-          <li><a href="https://github.com/Holmes-99/multiplayer-quiz-game-python" target="_blank" rel="noopener">Multiplayer quiz game<small>2 to 4 players over raw TCP and UDP</small></a></li>
+      <div class="also">
+        <div><h4>Systems and hardware</h4><ul>
+          <li><a href="https://github.com/Holmes-99/pipelined-risc-processor-verilog" target="_blank" rel="noopener">Pipelined RISC processor<small>5 stage, 32 bit, predicated, Verilog</small></a></li>
+          <li><a href="https://github.com/Holmes-99/32bit-risc-processor-logisim" target="_blank" rel="noopener">32 bit RISC processor<small>Single cycle, custom ISA, Logisim</small></a></li>
+          <li><a href="https://github.com/Holmes-99/alu-design-verilog" target="_blank" rel="noopener">4 bit ALU<small>Verilog, simulated in Quartus</small></a></li>
+        </ul></div>
+        <div><h4>Networking</h4><ul>
           <li><a href="https://github.com/Holmes-99/http-webserver-python" target="_blank" rel="noopener">HTTP web server<small>Raw sockets, Arabic and English pages</small></a></li>
           <li><a href="https://github.com/Holmes-99/palestine-road-network-mst-c" target="_blank" rel="noopener">Palestine road network MST<small>Kruskal vs Prim in C</small></a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Machine learning</h4>
-        <ul>
+        </ul></div>
+        <div><h4>Machine learning</h4><ul>
           <li><a href="https://github.com/Holmes-99/hospital-location-optimizer" target="_blank" rel="noopener">Hospital location optimizer<small>Hill climbing and simulated annealing</small></a></li>
           <li><a href="https://github.com/Holmes-99/ml-classification-playtennis-cancer" target="_blank" rel="noopener">Classifiers from scratch<small>Decision tree and Naive Bayes</small></a></li>
-          <li><a href="https://github.com/Holmes-99/ml-neural-network" target="_blank" rel="noopener">Digit classifier<small>Feed-forward network, Keras</small></a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Apps and early games</h4>
-        <ul>
+          <li><a href="https://github.com/Holmes-99/ml-neural-network" target="_blank" rel="noopener">Digit classifier<small>Feed forward network, Keras</small></a></li>
+        </ul></div>
+        <div><h4>Apps</h4><ul>
           <li><a href="https://github.com/Holmes-99/HealthPlus" target="_blank" rel="noopener">HealthPlus<small>JavaFX warehouse system, 15 entities</small></a></li>
           <li><a href="https://github.com/Holmes-99/travel-planner-android-app" target="_blank" rel="noopener">Travel Planner<small>Android with a Spring Boot backend</small></a></li>
-          <li><a href="https://github.com/Holmes-99/flappy-bird-unity" target="_blank" rel="noopener">Flappy Bird remake<small>Unity 2D, my first finished game</small></a></li>
-        </ul>
+        </ul></div>
       </div>
+      <button class="hcoin" style="right:var(--gut);top:-8px" data-hc="3" aria-label="A hidden coin"><svg><use href="#i-coin"/></svg></button>
     </div>
   </section>
 
-  <section id="contact">
-    <div class="contact">
-      <div>
-        <h2>Say hi</h2>
-        <p>I'm an aspiring game developer and I'd love to work on something fun together, whether it's a game, a tool or something in between</p>
-        <div class="hero-actions">
-          <a href="mailto:abualrubshatha1@gmail.com" class="btn btn-primary"><svg class="icon"><use href="#i-mail"/></svg>Email me</a>
-        </div>
+  <section class="cont" id="continue" data-zone="Continue?">
+    <div class="wrap">
+      <h2>Continue?</h2>
+      <div class="count" id="count" aria-hidden="true">9</div>
+      <p>If you're making games and need someone who thinks about how they play, I'd love to hear from you. I'm also happy to just talk about games.</p>
+      <div class="actions"><a class="pbtn" href="mailto:abualrubshatha1@gmail.com"><svg><use href="#i-coin"/></svg>Insert coin (email me)</a></div>
+      <p class="addr">abualrubshatha1@gmail.com</p>
+      <div class="elsewhere">
+        <a class="pbtn sm alt" href="https://github.com/Holmes-99" target="_blank" rel="noopener">GitHub</a>
+        <a class="pbtn sm alt" href="https://linkedin.com/in/shatha-abualrub-632a05331" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="pbtn sm alt" href="https://holmes-99.itch.io" target="_blank" rel="noopener">itch.io</a>
+        <a class="pbtn sm alt" href="https://www.roblox.com/games/109448329924596" target="_blank" rel="noopener">Roblox</a>
       </div>
-      <ul class="elsewhere" data-plat>
-        <li><a href="https://github.com/Holmes-99" target="_blank" rel="noopener"><svg class="icon"><use href="#i-github"/></svg>GitHub<svg class="icon go"><use href="#i-arrow"/></svg></a></li>
-        <li><a href="https://linkedin.com/in/shatha-abualrub-632a05331" target="_blank" rel="noopener"><svg class="icon"><use href="#i-linkedin"/></svg>LinkedIn<svg class="icon go"><use href="#i-arrow"/></svg></a></li>
-        <li><a href="https://holmes-99.itch.io" target="_blank" rel="noopener"><svg class="icon"><use href="#i-game"/></svg>itch.io<svg class="icon go"><use href="#i-arrow"/></svg></a></li>
-        <li><a href="https://www.roblox.com/games/109448329924596" target="_blank" rel="noopener"><svg class="icon"><use href="#i-play"/></svg>Roblox<svg class="icon go"><use href="#i-arrow"/></svg></a></li>
-      </ul>
     </div>
   </section>
 </main>
 
-<footer class="mono">
-  <span>Shatha Abualrob · Ramallah, Palestine</span>
-  <span>© 2026</span>
-</footer>
+<footer><div class="wrap"><span>Shatha Abualrob · Ramallah, Palestine · 2026</span><span>Made pixel by pixel. Some old codes still work here.</span></div></footer>
 
-<script>
-const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+<div class="overlay" id="menu" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="menuT">
+    <button class="x" data-close aria-label="Close">×</button>
+    <h2 id="menuT">Paused</h2>
+    <nav class="menu-list">
+      <a href="#top" data-close>Title screen</a>
+      <a href="#levels" data-close>Level select</a>
+      <a href="#character" data-close>Character</a>
+      <a href="#quests" data-close>Quest log</a>
+      <a href="#side" data-close>Side quests</a>
+      <a href="#continue" data-close>Contact</a>
+    </nav>
+  </div>
+</div>
 
-/* ---------- Particle name ---------- */
-(() => {
-  const cv = document.getElementById('name'), ctx = cv.getContext('2d');
-  const GAP = 3, RADIUS = 90, FORCE = 6, SPRING = 0.05, FRICTION = 0.86;
-  let W, H, parts = [], mouse = { x: -1e4, y: -1e4 }, running = true, raf;
+<div class="overlay" id="achPanel" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="achT">
+    <button class="x" data-close aria-label="Close">×</button>
+    <h2 id="achT">Achievements</h2>
+    <div id="achList"></div>
+    <div class="panel-foot"><span id="achSum"></span><button class="linkbtn" id="resetBtn">Reset progress</button></div>
+  </div>
+</div>
 
-  function build() {
-    W = cv.parentElement.clientWidth;
-    const fs = Math.min(132, W / 4.3);
-    H = Math.round(fs * 2.05);
-    const dpr = Math.min(2, devicePixelRatio || 1);
-    cv.width = W * dpr; cv.height = H * dpr; cv.style.height = H + 'px';
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const off = document.createElement('canvas'); off.width = W; off.height = H;
-    const o = off.getContext('2d');
-    o.fillStyle = '#fff'; o.textBaseline = 'alphabetic';
-    o.font = `500 ${fs}px "Space Grotesk", system-ui, sans-serif`;
-    o.letterSpacing = `${-0.03 * fs}px`;
-    o.fillText('Shatha', 6, fs * 0.88);
-    o.fillText('Abualrob', 6, fs * 1.88);
-    const data = o.getImageData(0, 0, W, H).data;
-    const old = parts; parts = [];
-    for (let y = 0; y < H; y += GAP) for (let x = 0; x < W; x += GAP) {
-      if (data[(y * W + x) * 4 + 3] > 128) {
-        const p = old[parts.length];
-        parts.push(p && !REDUCED ? { ...p, hx: x, hy: y } : REDUCED
-          ? { x, y, vx: 0, vy: 0, hx: x, hy: y }
-          : { x: x + (Math.random() - .5) * 240, y: y + (Math.random() - .5) * 160, vx: 0, vy: 0, hx: x, hy: y });
-      }
-    }
-  }
+<div class="toasts" id="toasts" aria-live="polite"></div>
 
-  function frame() {
-    ctx.clearRect(0, 0, W, H);
-    for (const p of parts) {
-      const dx = p.x - mouse.x, dy = p.y - mouse.y, d = Math.hypot(dx, dy);
-      if (d < RADIUS && d > 0) { const f = (1 - d / RADIUS) * FORCE; p.vx += dx / d * f; p.vy += dy / d * f; }
-      p.vx += (p.hx - p.x) * SPRING; p.vy += (p.hy - p.y) * SPRING;
-      p.vx *= FRICTION; p.vy *= FRICTION;
-      p.x += p.vx; p.y += p.vy;
-    }
-    ctx.fillStyle = '#ededed';
-    for (const p of parts) if (Math.abs(p.x - p.hx) + Math.abs(p.y - p.hy) < 8) ctx.fillRect(p.x, p.y, 2, 2);
-    ctx.fillStyle = '#fa5c5c';
-    for (const p of parts) if (Math.abs(p.x - p.hx) + Math.abs(p.y - p.hy) >= 8) ctx.fillRect(p.x, p.y, 2, 2);
-    if (running && !REDUCED) raf = requestAnimationFrame(frame);
-  }
-
-  function setMouse(cx, cy) { const r = cv.getBoundingClientRect(); mouse.x = cx - r.left; mouse.y = cy - r.top; }
-  addEventListener('pointermove', e => setMouse(e.clientX, e.clientY), { passive: true });
-  addEventListener('touchmove', e => { const t = e.touches[0]; setMouse(t.clientX, t.clientY); }, { passive: true });
-  cv.addEventListener('pointerleave', () => { mouse.x = mouse.y = -1e4; });
-
-  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { build(); if (REDUCED) frame(); }, 150); });
-  new IntersectionObserver(([e]) => {
-    running = e.isIntersecting;
-    if (running && !REDUCED) { cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); }
-  }).observe(cv);
-
-  document.fonts.ready.then(() => { build(); frame(); });
-})();
-
-/* ---------- Spawn scene ---------- */
-(() => {
-  const cv = document.getElementById('scene'), ctx = cv.getContext('2d');
-  const W = 140, H = 116, G = 96;
-  const img = ctx.createImageData(W, H), d = img.data;
-  const set = (x, y, c) => { if (x < 0 || y < 0 || x >= W || y >= H) return; const i = (y*W + x)*4; d[i] = c[0]; d[i+1] = c[1]; d[i+2] = c[2]; d[i+3] = 255; };
-  const hex = c => [parseInt(c.slice(1,3),16), parseInt(c.slice(3,5),16), parseInt(c.slice(5,7),16)];
-  let seed = 3; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const stars = []; while (stars.length < 26) stars.push({ x: (rnd()*W)|0, y: (rnd()*62)|0, ph: rnd()*6.28, big: rnd() < .25 });
-  const flowers = [[18,'#fa8a7a'],[27,'#e7b43c'],[104,'#f4f4f1'],[121,'#fa8a7a']];
-
-  function draw(t) {
-    // sky
-    for (let y = 0; y < G; y++) for (let x = 0; x < W; x++) {
-      const lv = y / G * 6, lo = lv|0, fr = lv - lo;
-      const b = Math.min(6, lo + (fr > (0.25 + 0.5*((x+y)%2)) ? 1 : 0)) / 6;
-      set(x, y, [12 + 19*b, 16 + 62*b, 36 + 85*b]);
-    }
-    stars.forEach(s => {
-      const tw = 0.55 + 0.45*Math.sin(t/900 + s.ph), v = 150 + 105*tw;
-      set(s.x, s.y, [v, v, 255]);
-      if (s.big && tw > .85) [[1,0],[-1,0],[0,1],[0,-1]].forEach(([a,b]) => set(s.x+a, s.y+b, [110,130,190]));
-    });
-    // moon
-    for (let y = -8; y <= 8; y++) for (let x = -8; x <= 8; x++) if (x*x + y*y <= 64) {
-      const shade = (x+3)*(x+3) + (y-2)*(y-2) > 70;
-      set(112+x, 20+y, hex(shade ? '#d8cdb0' : '#f3ead2'));
-    }
-    [[109,17],[110,17],[115,23],[113,15]].forEach(([x,y]) => set(x, y, hex('#cfc3a4')));
-    // hills
-    for (let x = 0; x < W; x++) {
-      const h1 = Math.round(74 + 6*Math.sin(x/17) + 3*Math.sin(x/6.3));
-      const h2 = Math.round(84 + 4*Math.sin(x/11 + 2) + 2*Math.sin(x/4.1));
-      for (let y = h1; y < G; y++) set(x, y, hex('#15223a'));
-      for (let y = h2; y < G; y++) set(x, y, hex('#1c2f4d'));
-    }
-    // ground
-    for (let x = 0; x < W; x++) {
-      if (x % 9 === 3 || x % 13 === 7) set(x, G-1, hex('#6fae5f'));
-      for (let y = G; y < H; y++) {
-        let c = '#5a3e2e';
-        if (y < G+2) c = '#6fae5f';
-        else if (y < G+4 || (y === G+4 && x % 3 === 0)) c = '#4d8a4e';
-        else if ((x*7 + y*13) % 11 === 0) c = '#6e4d39';
-        else if (y > H-5) c = '#4a3226';
-        set(x, y, hex(c));
-      }
-    }
-    flowers.forEach(([x, c]) => { set(x, G-1, hex('#4d8a4e')); set(x, G-2, hex('#4d8a4e')); set(x, G-3, hex(c)); set(x-1, G-3, hex(c)); set(x+1, G-3, hex(c)); set(x, G-4, hex(c)); });
-    ctx.putImageData(img, 0, 0);
-  }
-  draw(0);
-  if (REDUCED) return;
-  let vis = true;
-  new IntersectionObserver(([e]) => { vis = e.isIntersecting; }).observe(cv);
-  setInterval(() => { if (vis) draw(performance.now()); }, 120);
-})();
-
-/* ---------- Little girl: the sprite-sheet character who lives on the page ---------- */
-(() => {
-  // atlas: 5 columns of 150x144 cells, feet on the bottom edge, centred
-  const F = { idle:0, walk1:1, walk2:2, walk3:3, walk4:4, idle2:5, blink:6, look:7, cheer:8, perk:9,
-              sit:10, sleep:11, shy:12, gasp:13, huff:14, what:15, back:16, side:17, cat:18, sideB:19 };
-  const WALK = ['side', 'sideB'];          // side view, mirrored when she walks left
-
-  const el = document.createElement('div');
-  el.className = 'buddy';
-  el.setAttribute('role', 'img'); el.setAttribute('aria-label', 'A little girl with long brown hair who wanders around the page');
-  document.body.appendChild(el);
-  let PW = 100, PH = 96, shown = -1;
-  const measure = () => { PW = el.offsetWidth; PH = el.offsetHeight; el.style.backgroundSize = `${PW * 5}px ${PH * 4}px`; shown = -1; };
-  measure(); addEventListener('resize', measure);
-  function frame(name) {
-    const i = F[name]; if (i === shown) return; shown = i;
-    el.style.backgroundPosition = `${-(i % 5) * PW}px ${-Math.floor(i / 5) * PH}px`;
-  }
-
-  // pixel hearts on click
-  const HEART = '<svg viewBox="0 0 5 4" width="15" height="12" shape-rendering="crispEdges"><path fill="#fa5c5c" d="M0 0h2v1H0zM3 0h2v1H3zM0 1h5v1H0zM1 2h3v1H1zM2 3h1v1H2z"/></svg>';
-  function hearts(x, y) {
-    for (let i = 0; i < 3; i++) {
-      const h = document.createElement('div'); h.className = 'heart'; h.innerHTML = HEART; document.body.appendChild(h);
-      const dx = (i - 1) * 18 + (Math.random() - .5) * 8;
-      h.animate([
-        { transform: `translate(${x - 7}px, ${y}px) scale(.6)`, opacity: 0 },
-        { transform: `translate(${x - 7 + dx*0.5}px, ${y - 24}px) scale(1)`, opacity: 1, offset: .25 },
-        { transform: `translate(${x - 7 + dx}px, ${y - 64}px) scale(1)`, opacity: 0 }
-      ], { duration: 900 + i*120, easing: 'cubic-bezier(.22,1,.36,1)' }).onfinish = () => h.remove();
-    }
-  }
-
-  const spawnEl = document.querySelector('.spawn-ground');
-  const plats = () => {
-    const out = [];
-    document.querySelectorAll('[data-plat]').forEach(p => {
-      const r = p.getBoundingClientRect();
-      if (r.bottom < 0 || r.top > innerHeight || r.width < 40) return;
-      out.push({ el: p, top: Math.round(r.top), l: r.left + 10, r: r.right - 10 });
-    });
-    out.push({ el: 'floor', top: innerHeight - 2, l: -1e5, r: 1e5 });
-    return out;
-  };
-
-  const s = { x: 0, y: -100, vx: 0, vy: 0, ground: null, walk: 0, squash: 0, air: 0, face: 1 };
-  function spawn(fromScene) {
-    const r = spawnEl.getBoundingClientRect();
-    if (fromScene && r.top > 0 && r.top < innerHeight) { s.x = r.left + r.width * 0.5; s.y = r.top - 260; }
-    else { s.x = 60 + Math.random() * (innerWidth - 120); s.y = -110; }
-    s.vx = 0; s.vy = 0; s.ground = null; s.air = 0;
-  }
-
-  const mouse = { x: 0, y: 0, t: -1e9 };
-  let mood = null, moodUntil = 0, wasAway = true, calm = performance.now();
-  const setMood = (m, ms) => { mood = m; moodUntil = performance.now() + ms; };
-  function poke(x, y) {
-    const now = performance.now();
-    if (now - calm > 9000) setMood('perk', 900);           // woken up or noticed you again
-    else if (wasAway && now - mouse.t > 5000) setMood('perk', 700);
-    mouse.x = x; mouse.y = y; mouse.t = now; calm = now; wasAway = false;
-  }
-  addEventListener('pointermove', e => poke(e.clientX, e.clientY), { passive: true });
-  addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') poke(e.clientX, e.clientY); }, { passive: true });
-
-  let follow = false, nextBlink = 0, blinkUntil = 0, jumpCd = 0, wander = null, wanderUntil = 0, clicks = [], nextTreat = performance.now() + 15000;
-  function jump(v) { s.vy = v; s.ground = null; }
-  el.addEventListener('click', () => {
-    const now = performance.now();
-    clicks = clicks.filter(t => now - t < 2500); clicks.push(now); calm = now;
-    if (clicks.length >= 6) setMood('huff', 1400);
-    else if (clicks.length >= 4) setMood('shy', 1300);
-    else { setMood('cheer', 1100); if (s.ground) jump(-8.5); }
-    hearts(s.x, s.y - PH * 0.8);
-  });
-
-  if (REDUCED) {
-    const r = spawnEl.getBoundingClientRect();
-    el.style.position = 'absolute';
-    frame('idle');
-    el.style.transform = `translate(${r.left + r.width / 2 - PW / 2}px, ${r.top + scrollY - PH}px)`;
-    return;
-  }
-
-  spawn(true);
-  // on phones the scene starts below the fold: drop her into it the first time it shows up
-  let dropped = spawnEl.getBoundingClientRect().top < innerHeight;
-  new IntersectionObserver(([e]) => { if (e.isIntersecting && !dropped) { dropped = true; spawn(true); } }).observe(spawnEl);
-  let last = performance.now();
-  function tick(now) {
-    const dt = Math.min(2, (now - last) / 16.67); last = now;
-    const P = plats();
-
-    if (s.ground) {
-      const p = P.find(p => p.el === s.ground);
-      if (!p || s.x < p.l || s.x > p.r) s.ground = null;
-      else s.y = p.top;
-      if (s.ground && s.y < 70 && s.ground !== 'floor') s.ground = null;
-    }
-
-    const recent = now - mouse.t < 5000;
-    if (!recent && !wasAway) { wasAway = true; if (s.ground) setMood('what', 1800); }
-    const idleFor = now - calm;                      // nothing from you for this long
-    const resting = !recent && idleFor > 14000 && s.ground;
-
-    // she does her own thing: strolls, stands, and sometimes follows you left and right
-    if (now > wanderUntil) {
-      const r = Math.random();
-      if (recent && r < .45) { follow = true; wander = null; }
-      else { follow = false; wander = r < .8 ? 40 + Math.random() * (innerWidth - 80) : null; }
-      wanderUntil = now + 3500 + Math.random() * 4500;
-    }
-    if (!recent) follow = false;
-    let target = s.x;
-    if (!resting) {
-      if (follow) target = mouse.x;
-      else if (wander !== null) target = wander;
-    }
-    const busy = now < moodUntil && ['cheer', 'shy', 'huff', 'perk', 'cat', 'what'].includes(mood);
-    const dx = target - s.x;
-    const speed = follow ? 1.6 : 1.1;
-    if (Math.abs(dx) > (follow ? 40 : 8) && !busy && s.ground) s.vx += (Math.sign(dx) * speed - s.vx) * 0.12 * dt;
-    else s.vx *= Math.pow(0.75, dt);
-    s.x = Math.max(24, Math.min(innerWidth - 24, s.x + s.vx * dt));
-    if (Math.abs(s.vx) > 0.25) s.face = Math.sign(s.vx);
-
-    if (!s.ground) {
-      s.air += dt;
-      s.vy = Math.min(13, s.vy + 0.5 * dt);
-      const ny = s.y + s.vy * dt;
-      if (s.vy > 0) {
-        let land = null;
-        for (const p of P) if (s.y <= p.top + 1 && ny >= p.top && s.x >= p.l && s.x <= p.r && (!land || p.top < land.top)) land = p;
-        if (land) { s.y = land.top; s.ground = land.el; s.vy = 0; s.squash = Math.min(1, s.air / 30); s.air = 0; }
-        else s.y = ny;
-      } else s.y = ny;
-      if (s.y > innerHeight + 40) spawn(false);
-    }
-    if (s.y < -160) spawn(false);
-
-    // now and then, when left alone, she hugs her cat
-    if (s.ground && !recent && !resting && now > nextTreat && Math.abs(s.vx) < .3) { setMood('cat', 3200); nextTreat = now + 20000 + Math.random() * 20000; }
-
-    // pick the pose
-    if (now > nextBlink) { blinkUntil = now + 140; nextBlink = now + 2400 + Math.random() * 3000; }
-    let f, bob = 0;
-    if (!s.ground) f = s.vy < 0 ? 'cheer' : s.air > 40 ? 'gasp' : 'idle';
-    else if (now < moodUntil) f = mood;
-    else if (Math.abs(s.vx) > 0.3) { s.walk += Math.abs(s.vx) * dt; const k = Math.floor(s.walk / 10) % 2; f = WALK[k]; bob = k ? -1 : 0; }
-    else if (resting) f = idleFor > 22000 ? 'sleep' : 'sit';
-    else {
-      f = now < blinkUntil ? 'blink' : Math.floor(now / 4000) % 5 === 3 ? 'look' : 'idle';
-      bob = Math.floor(now / 700) % 2;
-    }
-    frame(f);
-    const flip = (f === 'side' || f === 'sideB') && s.face < 0 ? -1 : 1;
-
-    s.squash *= Math.pow(0.82, dt);
-    const sy = 1 - 0.12 * s.squash + (!s.ground ? Math.min(0.06, Math.abs(s.vy) * 0.006) : 0);
-    const sx = 1 + 0.12 * s.squash - (!s.ground ? Math.min(0.05, Math.abs(s.vy) * 0.005) : 0);
-    el.style.transform = `translate(${Math.round(s.x - PW / 2)}px, ${Math.round(s.y - PH + bob)}px) scale(${(flip * sx).toFixed(3)}, ${sy.toFixed(3)})`;
-    requestAnimationFrame(tick);
-  }
-  requestAnimationFrame(tick);
-})();
-
-
-/* ---------- Micromouse blueprint ---------- */
-(() => {
-  const sec = document.getElementById('bp');
-  const NS = 'http://www.w3.org/2000/svg', S = 40, OX = 20, OY = 40, n = 8;
-
-  // perfect maze (recursive backtracker, fixed seed), then open the 2x2 goal
-  let seed = 20260; const rnd = () => (seed = (seed * 48271) % 2147483647) / 2147483647;
-  const right = [...Array(n)].map(() => Array(n).fill(true)); // wall on the right of (x,y)
-  const down  = [...Array(n)].map(() => Array(n).fill(true)); // wall below (x,y)
-  const seen  = [...Array(n)].map(() => Array(n).fill(false));
-  const stack = [[0, n-1]]; seen[n-1][0] = true;
-  while (stack.length) {
-    const [x, y] = stack[stack.length-1];
-    const nb = [[1,0],[-1,0],[0,1],[0,-1]].map(([dx,dy]) => [x+dx, y+dy, dx, dy])
-      .filter(([a,b]) => a>=0 && b>=0 && a<n && b<n && !seen[b][a]);
-    if (!nb.length) { stack.pop(); continue; }
-    const [a, b, dx, dy] = nb[(rnd() * nb.length) | 0];
-    if (dx === 1) right[y][x] = false; if (dx === -1) right[y][a] = false;
-    if (dy === 1) down[y][x] = false;  if (dy === -1) down[b][x] = false;
-    seen[b][a] = true; stack.push([a, b]);
-  }
-  right[3][3] = right[4][3] = down[3][3] = down[3][4] = false;
-
-  const open = (x, y, dx, dy) => {
-    const a = x+dx, b = y+dy; if (a<0||b<0||a>=n||b>=n) return false;
-    if (dx === 1) return !right[y][x]; if (dx === -1) return !right[y][a];
-    if (dy === 1) return !down[y][x];  return !down[b][x];
-  };
-  // BFS from the start corner to the goal
-  const prev = {}, q = [[0, n-1]], key = (x,y) => x + ',' + y; prev[key(0,n-1)] = null;
-  let end = null;
-  while (q.length) {
-    const [x, y] = q.shift();
-    if (x >= 3 && x <= 4 && y >= 3 && y <= 4) { end = [x, y]; break; }
-    for (const [dx, dy] of [[1,0],[-1,0],[0,1],[0,-1]]) {
-      const k = key(x+dx, y+dy);
-      if (open(x, y, dx, dy) && !(k in prev)) { prev[k] = [x, y]; q.push([x+dx, y+dy]); }
-    }
-  }
-  const path = []; for (let c = end; c; c = prev[key(...c)]) path.unshift(c);
-  const pt = ([x, y]) => `${OX + x*S + S/2} ${OY + y*S + S/2}`;
-  sec.querySelector('.route').setAttribute('d', 'M' + path.map(pt).join('L'));
-
-  // walls as individual lines so they draw one by one
-  const g = document.getElementById('maze'), segs = [];
-  const line = (x1, y1, x2, y2) => segs.push([x1, y1, x2, y2]);
-  line(OX, OY, OX + n*S, OY); line(OX + n*S, OY, OX + n*S, OY + n*S);
-  line(OX + n*S, OY + n*S, OX, OY + n*S); line(OX, OY + n*S, OX, OY);
-  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
-    if (x < n-1 && right[y][x]) line(OX + (x+1)*S, OY + y*S, OX + (x+1)*S, OY + (y+1)*S);
-    if (y < n-1 && down[y][x])  line(OX + x*S, OY + (y+1)*S, OX + (x+1)*S, OY + (y+1)*S);
-  }
-  segs.sort((a, b) => (a[1] + a[3]) - (b[1] + b[3]) || (a[0] - b[0]));
-  segs.forEach(([x1, y1, x2, y2]) => {
-    const l = document.createElementNS(NS, 'line');
-    l.setAttribute('class', 'bp-line');
-    l.setAttribute('x1', x1); l.setAttribute('y1', y1); l.setAttribute('x2', x2); l.setAttribute('y2', y2);
-    g.appendChild(l);
-  });
-
-  const strokes = [...sec.querySelectorAll('.draw > *')];
-  const route = sec.querySelector('.route');
-  const labels = [...sec.querySelectorAll('.bp-label')];
-  const goal = sec.querySelector('.bp-goal');
-  const render = sec.querySelector('.bp-render');
-  const scan = sec.querySelector('.bp-scan');
-  const steps = [...sec.querySelectorAll('.steps li')];
-  const phase = (p, a, b) => clamp((p - a) / (b - a));
-
-  const lens = strokes.map(el => {
-    const L = (el.getTotalLength ? el.getTotalLength() : 0) + 1;
-    el.style.strokeDasharray = L; el.style.strokeDashoffset = L; return L;
-  });
-  const RL = route.getTotalLength() + 1;
-  route.style.strokeDasharray = RL; route.style.strokeDashoffset = RL;
-
-  function apply(p) {
-    const n = strokes.length, draw = phase(p, 0.02, 0.42);
-    strokes.forEach((el, i) => {
-      const local = clamp((draw - i / n * 0.6) / 0.4);
-      el.style.strokeDashoffset = lens[i] * (1 - local);
-    });
-    labels.forEach(l => l.classList.toggle('on', p > 0.3));
-    goal.classList.toggle('on', p > 0.44);
-    route.style.strokeDashoffset = RL * (1 - phase(p, 0.44, 0.62));
-    const wipe = phase(p, 0.68, 0.95);
-    render.style.clipPath = `inset(0 0 ${100 - wipe * 100}% 0)`;
-    scan.style.top = `${wipe * 100}%`;
-    scan.style.opacity = wipe > 0 && wipe < 1 ? 1 : 0;
-    const s = p < 0.44 ? 0 : p < 0.66 ? 1 : 2;
-    steps.forEach((li, i) => li.classList.toggle('on', i === s));
-  }
-
-  if (REDUCED) { apply(1); return; }
-  let ticking = false;
-  function onScroll() {
-    if (ticking) return; ticking = true;
-    requestAnimationFrame(() => {
-      const r = sec.getBoundingClientRect();
-      apply(clamp(-r.top / (r.height - innerHeight)));
-      ticking = false;
-    });
-  }
-  addEventListener('scroll', onScroll, { passive: true });
-  addEventListener('resize', onScroll);
-  onScroll();
-})();
-
-/* Card blueprints. Line art (.d) draws itself, then the coral path (.r),
-   then labels; after that the screenshot wipes in. Hover brings it back. */
-(() => {
-  const L = (x, y, t, a = 'start', c = '') => `<text class="bp-label ${c}" x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;
-  const T = t => L(12, 18, t, 'start', 'bp-title');
-  const at = (x, y, d) => `<path class="bp-line d" transform="translate(${x} ${y})" d="${d}"/>`;
-  const ART = {
-    brainrot: T('Game loop') +
-      at(84, 56, 'M-5 -11h10M-2.5 -11v7L-11 11h22L2.5 -4v-7') + L(66, 60, 'Brew', 'end') +
-      at(236, 56, 'M0 11V-3M0 1C-8 1-11-5-11-9C-4-9 0-5 0 1M0-3C8-3 11-9 11-13C4-13 0-9 0-3M-10 11H10') + L(254, 60, 'Grow') +
-      at(236, 146, 'M-14-6H14M-12-6V10M12-6V10M-12 2H12M-8 10v-4a3 3 0 0 1 6 0v4M2 10v-4a3 3 0 0 1 6 0v4M-14 10H14') + L(254, 150, 'Battle') +
-      at(84, 146, 'M-11-4H9l-4-4M11 4H-9l4 4') + L(66, 150, 'Trade', 'end') +
-      '<circle class="bp-line d" cx="160" cy="78" r="10"/><path class="bp-line d" d="M147 92H173V116H147Z"/>' +
-      '<path class="bp-line d" d="M154 116V128M166 116V128M147 98L139 108M173 98L181 108"/>' +
-      '<path class="bp-route bp-fade" stroke-dasharray="3 3" d="M140 90H180M140 118H180"/>' + L(160, 140, 'Mixed body parts', 'middle') +
-      '<path class="bp-route r" d="M102 56H218m-5-4l5 4-5 4M236 74V128m-4-5l4 5 4-5M218 146H102m5-4l-5 4 5 4M84 128V74m-4 5l4-5 4 5"/>',
-    astronaut: T('Mission path') +
-      '<circle class="bp-line d" cx="60" cy="130" r="34"/><path class="bp-line d" d="M30 118Q60 110 90 118M28 136Q60 146 92 136M60 96C44 110 44 150 60 164"/>' +
-      '<circle class="bp-thin bp-fade" cx="60" cy="130" r="46"/>' + L(60, 190, 'Earth', 'middle') +
-      '<circle class="bp-line d" cx="262" cy="62" r="18"/><circle class="bp-line d" cx="256" cy="56" r="3"/><circle class="bp-line d" cx="268" cy="68" r="3"/><circle class="bp-line d" cx="265" cy="51" r="2"/>' + L(262, 96, 'Moon', 'middle') +
-      '<path class="bp-line d" d="M200 130H304V182H200ZM208 152H270M208 162H290M208 172H250"/>' + L(208, 143, 'Real NASA data') +
-      '<path class="bp-route r" d="M96 104C140 40 200 30 240 54m-7-6l7 6-9 2"/>' + L(160, 40, 'Trajectory', 'middle') +
-      L(308, 18, 'Ages 7 to 12', 'end', 'bp-title'),
-    kaff: T('Hand tracking'),
-    dicom: T('Series and slices') +
-      [0, 1, 2, 4, 5, 6].map(i => { const y = 156 - i * 16; return `<path class="bp-line d" d="M50 ${y}H150L180 ${y - 26}H80Z"/>`; }).join('') +
-      '<path class="bp-route r" d="M50 108H150L180 82H80Z"/><path class="bp-thin bp-fade" d="M165 95H210"/>' +
-      '<path class="bp-line d" d="M210 50H300V140H210Z"/><path class="bp-thin bp-fade" d="M255 50V140M210 95H300"/>' +
-      '<path class="bp-line d" d="M255 61C238 61 229 78 229 95S238 129 255 129 281 112 281 95 272 61 255 61Z"/>' +
-      '<path class="bp-line d" d="M246 70C240 90 240 100 246 120M264 70C270 90 270 100 264 120"/>' +
-      L(50, 176, 'Series') + L(210, 42, 'Viewer') + L(300, 176, 'CT · MR · X-ray · US · PET', 'end'),
-    frog: T('Level layout') +
-      '<path class="bp-line d" d="M0 172' + 'q10-5 20 0t20 0'.repeat(8) + '"/>' + L(308, 190, 'Water', 'end') +
-      '<path class="bp-line d" d="M20 140H70M110 120H156M196 140H242M266 104H312"/>' +
-      '<path class="bp-line d" d="M37 139q8-16 16 0ZM40 128a2 2 0 1 0 0.1 0M50 128a2 2 0 1 0 0.1 0"/>' +
-      '<path class="bp-line d" d="M196 62a3 3 0 1 0 0.1 0M193 58q-5-6-1-8M199 58q5-6 1-8M284 64a3 3 0 1 0 0.1 0M281 60q-5-6-1-8M287 60q5-6 1-8"/>' + L(206, 70, 'Fly') +
-      '<path class="bp-route r" d="M45 134Q89 64 133 114Q176 66 219 134Q252 50 289 98"/>' + L(82, 84, 'Hop', 'middle'),
-    vault: T('Protocol') +
-      '<path class="bp-line d" d="M16 76H80V112H16ZM128 76H192V112H128ZM240 76H304V112H240ZM80 94H128M192 94H240"/>' +
-      L(48, 98, 'Sender', 'middle') + L(160, 98, 'Server', 'middle') + L(272, 98, 'Receiver', 'middle') + L(160, 126, 'Untrusted', 'middle') +
-      '<path class="bp-line d" d="M48 112V140H272V112"/>' + L(100, 154, 'X25519 + HKDF', 'middle') + L(220, 154, 'Ed25519 signatures', 'middle') +
-      '<path class="bp-line d" d="M160 166a6 6 0 1 0 0.1 0M156 170l8 8M164 170l-8 8"/><path class="bp-thin bp-fade" d="M160 144V164"/>' + L(172, 186, 'Woman in the middle') +
-      '<path class="bp-route r" d="M48 76C100 22 220 22 272 76m-3-9l3 9-9-2"/>' + L(160, 30, 'AES-256-GCM', 'middle')
-  };
-
-  // Kaff: 21 hand joints, plus the fingertip path drawn one stitch per frame
-  {
-    const P = [[110,170],[90,155],[76,138],[66,124],[58,112],[100,118],[98,94],[97,78],[96,64],[114,114],[115,88],[116,70],[117,56],
-      [127,118],[130,94],[132,78],[134,66],[139,126],[145,108],[149,96],[152,86]];
-    const bones = [[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[17,18],[18,19],[19,20],[0,17]];
-    let s = bones.map(([a, b]) => `<path class="bp-line d" d="M${P[a]}L${P[b]}"/>`).join('');
-    s += P.map(([x, y]) => `<circle class="bp-dot" cx="${x}" cy="${y}" r="2"/>`).join('');
-    const bz = (t, a, b, c, d) => (1-t)**3*a + 3*(1-t)**2*t*b + 3*(1-t)*t*t*c + t**3*d;
-    for (let i = 0; i < 16; i++) {
-      const t0 = i / 16 + 0.012, t1 = (i + 1) / 16 - 0.012;
-      const p = t => [bz(t, 104, 160, 240, 290), bz(t, 60, 20, 30, 104)];
-      const [x1, y1] = p(t0), [x2, y2] = p(t1);
-      s += `<line class="stitch${i === 10 ? ' lost' : ''}" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`;
-    }
-    s += L(110, 188, '21 joints', 'middle') + L(214, 18, 'One stitch per video frame', 'middle') + L(238, 58, 'Lost frame', 'middle');
-    ART.kaff += s;
-  }
-
-  const FLIP = ['Blueprint', 'Screenshot'];
-  document.querySelectorAll('.shot[data-bp]').forEach(shot => {
-    const art = ART[shot.dataset.bp]; if (!art) return;
-    shot.classList.add('bpc');
-    const wrap = document.createElement('div');
-    wrap.className = 'bpm'; wrap.setAttribute('aria-hidden', 'true');
-    wrap.innerHTML = `<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid meet">${art}</svg>`;
-    shot.prepend(wrap);
-    const scan = document.createElement('div'); scan.className = 'bp-scan'; shot.append(scan);
-    const btn = document.createElement('button'); btn.className = 'bp-flip'; btn.type = 'button'; btn.textContent = FLIP[0];
-    shot.append(btn);
-
-    const lines = [...wrap.querySelectorAll('.d')], routes = [...wrap.querySelectorAll('.r')];
-    const fades = [...wrap.querySelectorAll('.bp-label,.bp-dot,.bp-fade')], stitches = [...wrap.querySelectorAll('.stitch')];
-    const len = el => (el.getTotalLength ? el.getTotalLength() : 60) + 1;
-    let timers = [];
-
-    function draw() {
-      timers.forEach(clearTimeout); timers = [];
-      const all = [...lines, ...routes];
-      all.forEach(el => { const l = len(el); el.style.transition = 'none'; el.style.strokeDasharray = l; el.style.strokeDashoffset = l; });
-      fades.forEach(el => el.classList.remove('on')); stitches.forEach(el => el.classList.remove('on'));
-      wrap.getBoundingClientRect();
-      lines.forEach((el, i) => { el.style.transition = `stroke-dashoffset .7s cubic-bezier(.22,1,.36,1) ${i * 0.04}s`; el.style.strokeDashoffset = 0; });
-      const lineEnd = lines.length * 40 + 500;
-      routes.forEach(el => { el.style.transition = `stroke-dashoffset .8s cubic-bezier(.22,1,.36,1) ${lineEnd / 1000}s`; el.style.strokeDashoffset = 0; });
-      timers.push(setTimeout(() => fades.forEach(el => el.classList.add('on')), lineEnd - 200));
-      stitches.forEach((el, i) => timers.push(setTimeout(() => el.classList.add('on'), lineEnd + i * 55)));
-    }
-    function still() {
-      [...lines, ...routes].forEach(el => { el.style.transition = 'none'; el.style.strokeDasharray = 'none'; el.style.strokeDashoffset = 0; });
-      fades.forEach(el => el.classList.add('on')); stitches.forEach(el => el.classList.add('on'));
-    }
-    const show = () => { shot.classList.add('shown', 'scanning'); setTimeout(() => shot.classList.remove('scanning'), 950); };
-
-    if (REDUCED) { still(); shot.classList.add('shown'); }
-    else {
-      const io = new IntersectionObserver(([e]) => {
-        if (!e.isIntersecting) return; io.disconnect();
-        draw(); setTimeout(show, lines.length * 40 + 1700);
-      }, { threshold: 0.45 });
-      io.observe(shot);
-      shot.closest('.card').addEventListener('mouseenter', () => { if (shot.classList.contains('shown') && matchMedia('(hover:hover)').matches) draw(); });
-    }
-    btn.addEventListener('click', () => {
-      const peek = shot.classList.toggle('peek');
-      btn.textContent = FLIP[peek ? 1 : 0];
-      if (peek && !REDUCED) draw();
-    });
-  });
-})();
-</script>
+<script src="game.js"></script>
 </body>
 </html>
