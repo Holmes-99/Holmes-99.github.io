@@ -237,14 +237,16 @@ function flyCoin(fromRect) {
       p.x += p.vx; p.y += p.vy;
     }
     const s = GAP - 1;
-    const snap = v => Math.round(v / 2) * 2;
-    // the pixel drop shadow first, then the dots on top
+    // dots that are home sit exactly on the grid, so the letters stay crisp
+    const at = p => Math.abs(p.x - p.hx) + Math.abs(p.y - p.hy) < 1 ? [p.hx, p.hy] : [Math.round(p.x), Math.round(p.y)];
+    const sh = Math.max(3, Math.round(GAP * 0.7));
     ctx.fillStyle = '#140e0c';
-    for (const p of dots) ctx.fillRect(snap(p.x) + GAP * 0.8, snap(p.y) + GAP * 0.8, s, s);
+    for (const p of dots) { const [x, y] = at(p); ctx.fillRect(x + sh, y + sh, s, s); }
     for (const p of dots) {
       const off = Math.abs(p.x - p.hx) + Math.abs(p.y - p.hy);
+      const [x, y] = at(p);
       ctx.fillStyle = off < GAP ? '#fff3dc' : off < GAP * 5 ? '#ffc94d' : '#ff6f59';
-      ctx.fillRect(snap(p.x), snap(p.y), s, s);
+      ctx.fillRect(x, y, s, s);
     }
     if (running && !REDUCED) raf = requestAnimationFrame(frame);
   }
@@ -315,7 +317,7 @@ const world = (() => {
     ];
     coins = ids.map((id, i) => ({id, x: spots[i][0], y: spots[i][1], got: save.coins.includes(id), ph: i * 1.3}));
     clouds = [0, 1, 2].map(i => ({x: W * (0.2 + i * 0.33), y: H * (0.1 + (i % 2) * 0.12), s: 0.6 + i * 0.25}));
-    if (!me.x || me.x > W) { me.x = narrow ? W * 0.18 : W * 0.46; me.y = G; me.vy = 0; me.onGround = true; }
+    if (!me.x || me.x > W) { me.x = narrow ? W * 0.18 : Math.max(W * 0.58, 700); me.y = G; me.vy = 0; me.onGround = true; }
     if (me.y > G) me.y = G;
     paintBg();
     draw(performance.now());
