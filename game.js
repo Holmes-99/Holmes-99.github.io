@@ -646,7 +646,10 @@ const map = (() => {
     b.innerHTML = `1-${i + 1}<span class="nm"></span>`;
     b.querySelector('.nm').textContent = L.name;
     b.setAttribute('aria-label', `Level 1-${i + 1}, ${L.name}`);
-    b.addEventListener('click', () => go(i));
+    b.addEventListener('click', () => {
+      go(i);
+      if (innerWidth < 960) setTimeout(() => card.scrollIntoView({behavior: REDUCED ? 'auto' : 'smooth', block: 'start'}), 650);
+    });
     box.appendChild(b);
   });
   const nodes = $$('.node');
