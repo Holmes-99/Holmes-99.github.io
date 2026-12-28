@@ -280,4 +280,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
+  /* she still hops when poked: the visitor asked for that one */
+  .big-girl.hop{animation:hop .45s!important}
 }

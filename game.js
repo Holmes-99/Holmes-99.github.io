@@ -1,5 +1,7 @@
 // Shatha's portfolio. Everything that moves lives in here.
 {
+// With "reduce motion" on, nothing moves by itself, but what the visitor pushes,
+// clicks or steers still answers them.
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
@@ -148,7 +150,6 @@ onScroll();
 /* ---------- little effects ---------- */
 const HEART = '<svg viewBox="0 0 5 4" width="15" height="12"><use href="#i-heart"/></svg>';
 function hearts(x, y) {
-  if (REDUCED) return;
   for (let i = 0; i < 3; i++) {
     const h = document.createElement('div');
     h.className = 'fly'; h.innerHTML = HEART; document.body.appendChild(h);
@@ -181,7 +182,6 @@ function confetti(x, y) {
 }
 function flyCoin(fromRect) {
   const to = $('#coinBtn').getBoundingClientRect();
-  if (REDUCED) return;
   const f = document.createElement('div');
   f.className = 'fly';
   f.innerHTML = '<svg width="26" height="26"><use href="#i-coin"/></svg>';
@@ -248,21 +248,26 @@ function flyCoin(fromRect) {
       ctx.fillStyle = off < GAP ? '#fff3dc' : off < GAP * 5 ? '#ffc94d' : '#ff6f59';
       ctx.fillRect(x, y, s, s);
     }
-    if (running && !REDUCED) raf = requestAnimationFrame(frame);
+    // Reduced motion: keep going only while the cursor is over the name or dots are still settling.
+    const busy = !REDUCED || (mouse.x > -R && mouse.x < W + R && mouse.y > -R && mouse.y < H + R)
+      || dots.some(p => Math.abs(p.x - p.hx) + Math.abs(p.y - p.hy) > 0.3 || Math.abs(p.vx) + Math.abs(p.vy) > 0.05);
+    raf = running && busy ? requestAnimationFrame(frame) : 0;
   }
+  const kick = () => { if (REDUCED && running && !raf) raf = requestAnimationFrame(frame); };
   const setMouse = (x, y) => { const r = cv.getBoundingClientRect(); mouse.x = x - r.left; mouse.y = y - r.top; };
-  addEventListener('pointermove', e => setMouse(e.clientX, e.clientY), {passive: true});
-  addEventListener('touchmove', e => { const t = e.touches[0]; setMouse(t.clientX, t.clientY); }, {passive: true});
+  addEventListener('pointermove', e => { setMouse(e.clientX, e.clientY); kick(); }, {passive: true});
+  addEventListener('touchmove', e => { const t = e.touches[0]; setMouse(t.clientX, t.clientY); kick(); }, {passive: true});
   addEventListener('touchend', () => { mouse.x = mouse.y = -1e4; });
   cv.addEventListener('pointerleave', () => { mouse.x = mouse.y = -1e4; });
   let rt = 0;
-  addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { build(); if (REDUCED) frame(); }, 150); });
+  addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { build(); if (REDUCED && !raf) frame(); }, 150); });
   new IntersectionObserver(([e]) => {
     running = e.isIntersecting;
     if (running && !REDUCED) { cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); }
+    if (!running && REDUCED) { cancelAnimationFrame(raf); raf = 0; }
   }).observe(cv);
   build(); frame();
-  if (document.fonts) document.fonts.ready.then(() => { build(); if (REDUCED) frame(); });
+  if (document.fonts) document.fonts.ready.then(() => { build(); if (REDUCED && !raf) frame(); });
 }
 
 /* ---------- the title screen: a tiny platformer ---------- */
@@ -497,7 +502,6 @@ const world = (() => {
     bubbleT = setTimeout(() => bubble.classList.remove('on'), ms);
   }
   function burst(x, y, col, n = 10) {
-    if (REDUCED) return;
     for (let i = 0; i < n; i++) parts.push({x, y, vx: (Math.random() - 0.5) * ph * 6, vy: -Math.random() * ph * 7, life: 0.6, c: col});
   }
   function mood(name, ms) { me.mood = name; me.moodT = performance.now() + ms; }
@@ -509,7 +513,7 @@ const world = (() => {
     else if (me.target !== null) {
       const d = me.target - me.x;
       if (Math.abs(d) < ph * 0.15) me.target = null; else dir = Math.sign(d);
-    } else if (now - lastInput > 7000 && now - lastInput < 14000 && Math.random() < dt * 0.4 && me.onGround) {
+    } else if (!REDUCED && now - lastInput > 7000 && now - lastInput < 14000 && Math.random() < dt * 0.4 && me.onGround) {
       me.target = clamp(me.x + (Math.random() - 0.5) * W * 0.5, W * 0.06, W * 0.94);
     }
     const want = dir * speed;
@@ -796,7 +800,7 @@ const map = (() => {
     nodes.forEach((n, k) => n.classList.toggle('sel', k === cur));
     renderCard(cur);
     sfx.click();
-    if (instant || REDUCED) { [gx, gy] = LEVELS[cur].pos; placeGirl('idle'); return; }
+    if (instant) { [gx, gy] = LEVELS[cur].pos; placeGirl('idle'); return; }
     // walk along the path, one stop at a time
     const stops = [];
     const dir = cur > from ? 1 : -1;
